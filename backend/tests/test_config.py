@@ -1,6 +1,7 @@
 import pytest
 from pydantic import SecretStr, ValidationError
 from sqlalchemy.engine import make_url
+from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.core.config import Settings
 
@@ -54,6 +55,45 @@ def test_sync_database_url_environment_value_is_normalized(
 
     assert make_url(config.database_url).drivername == "postgresql+asyncpg"
     assert make_url(config.sync_database_url).drivername == "postgresql+psycopg2"
+
+
+def test_neon_connection_options_are_normalized_for_asyncpg() -> None:
+    config = Settings(
+        _env_file=None,
+        DATABASE_URL=(
+            "postgresql+asyncpg://user:secure-password@ep-example-pooler.region."
+            "neon.tech/reproforge?sslmode=require&channel_binding=require"
+        ),
+    )
+
+    async_url = make_url(config.database_url)
+    sync_url = make_url(config.sync_database_url)
+    engine = create_async_engine(config.database_url)
+    try:
+        _, connect_kwargs = engine.dialect.create_connect_args(async_url)
+    finally:
+        engine.sync_engine.dispose()
+
+    assert async_url.query == {"ssl": "require"}
+    assert connect_kwargs["ssl"] == "require"
+    assert "sslmode" not in connect_kwargs
+    assert "channel_binding" not in connect_kwargs
+    assert sync_url.drivername == "postgresql+psycopg2"
+    assert sync_url.query == {
+        "sslmode": "require",
+        "channel_binding": "require",
+    }
+
+
+def test_database_url_rejects_conflicting_ssl_options() -> None:
+    with pytest.raises(ValidationError, match="both ssl and sslmode"):
+        Settings(
+            _env_file=None,
+            DATABASE_URL=(
+                "postgresql+asyncpg://user:secure-password@db/reproforge"
+                "?ssl=require&sslmode=require"
+            ),
+        )
 
 
 def test_production_requires_explicit_database_and_jwt_configuration() -> None:

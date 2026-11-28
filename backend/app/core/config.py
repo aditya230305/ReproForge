@@ -81,16 +81,16 @@ class Settings(BaseSettings):
             )
 
         try:
-            async_url = make_url(self.DATABASE_URL.get_secret_value())
+            configured_async_url = make_url(self.DATABASE_URL.get_secret_value())
         except ArgumentError as exc:
             raise ValueError("DATABASE_URL is not a valid SQLAlchemy URL") from exc
-        if async_url.drivername != "postgresql+asyncpg":
+        if configured_async_url.drivername != "postgresql+asyncpg":
             raise ValueError("DATABASE_URL must use the postgresql+asyncpg driver")
-        if not async_url.host or not async_url.database:
+        if not configured_async_url.host or not configured_async_url.database:
             raise ValueError("DATABASE_URL must include a host and database name")
 
         if self.SYNC_DATABASE_URL is None:
-            sync_url = async_url.set(drivername="postgresql+psycopg2")
+            sync_url = configured_async_url.set(drivername="postgresql+psycopg2")
             self.SYNC_DATABASE_URL = SecretStr(
                 sync_url.render_as_string(hide_password=False)
             )
@@ -114,6 +114,20 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "SYNC_DATABASE_URL must include a host and database name"
                 )
+
+        # Neon adds libpq options that asyncpg's dialect passes through as kwargs.
+        async_query = dict(configured_async_url.query)
+        sslmode = async_query.pop("sslmode", None)
+        async_query.pop("channel_binding", None)
+        if sslmode is not None:
+            if "ssl" in async_query:
+                raise ValueError("DATABASE_URL must not include both ssl and sslmode")
+            async_query["ssl"] = sslmode
+        async_url = configured_async_url.set(query=async_query)
+        if async_url != configured_async_url:
+            self.DATABASE_URL = SecretStr(
+                async_url.render_as_string(hide_password=False)
+            )
 
         if self.VECTOR_DIMENSION != 384:
             raise ValueError("VECTOR_DIMENSION must be 384 for the configured vector schema")

@@ -31,7 +31,7 @@ The frontend connects to backend authentication, workspace management, investiga
 
 ### Infrastructure
 - **Containerization**: Docker & Docker Compose
-- **Deployment**: Vercel (Frontend) & Render / Railway (Backend)
+- **Deployment**: Vercel (Frontend), Render (Backend), and Neon (PostgreSQL)
 
 ---
 
@@ -313,7 +313,7 @@ Uploads are limited by `MAX_KNOWLEDGE_FILE_BYTES` (5 MiB by default), PDF page c
 From `backend/` with the project environment activated, run:
 
 ```bash
-python -m pytest -q
+python -m pytest -q tests
 python -m compileall -q app alembic tests
 alembic -c alembic.ini heads
 ```
@@ -333,3 +333,5 @@ After the services start, apply the database migration with `docker compose exec
 The backend image runs the application as a non-root user. Run Alembic as a separately reviewed release step; the application does not modify schema at startup. `GET /health` is liveness; `GET /ready` performs `SELECT 1` against PostgreSQL and returns `503` when the database is unavailable. `GET /health/ai` reports only whether the Gemini key is configured and whether the embedding model is already loaded; it does not call Gemini or download model weights. Returned application responses include `X-Request-ID`; unhandled request exceptions are logged with their request ID.
 
 `docker/init-db.sql` enables pgvector and `uuid-ossp` only when PostgreSQL initializes a new data directory; migrations also ensure the required vector extension. Initialization SQL is not replayed for an existing volume. The PostgreSQL data volume is persistent; do not remove it to rerun initialization. No live PostgreSQL migration or container validation is claimed unless explicitly run in that environment.
+
+For exact free-tier Neon, Render, and Vercel setup steps, service root directories, build/start commands, environment variables, migration procedure, proxy behavior, and current platform limits, see [docs/deployment-neon-render-vercel.md](./docs/deployment-neon-render-vercel.md).
