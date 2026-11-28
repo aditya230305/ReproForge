@@ -1,11 +1,14 @@
-FROM node:20-alpine AS base
+FROM node:20-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm install
+RUN chown node:node /app
+USER node
 
-COPY . .
+COPY package*.json ./
+RUN npm ci
+
+COPY --chown=node:node . .
 
 RUN npm run build
 

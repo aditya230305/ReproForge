@@ -9,7 +9,6 @@ import {
   Sparkles,
   Bug,
   FileCode,
-  Layers,
   Database,
   Lock,
   Cpu,
@@ -20,7 +19,7 @@ import {
 } from "lucide-react";
 
 export default function LandingPage() {
-  const [activeTab, setActiveTab] = useState("rootcause");
+  const [activeTab, setActiveTab] = useState("overview");
 
   return (
     <div className="min-h-screen bg-[#08090d] text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -48,13 +47,13 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/dashboard"
+              href="/login"
               className="text-xs font-medium text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg hover:bg-[#151928] transition-colors"
             >
               Sign In
             </Link>
             <Link
-              href="/dashboard"
+              href="/register"
               className="flex items-center gap-1.5 text-xs font-medium text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 px-4 py-2 rounded-xl shadow-md shadow-indigo-600/25 transition-all"
             >
               <span>Launch Platform</span>
@@ -71,7 +70,7 @@ export default function LandingPage() {
 
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6 animate-pulse">
           <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-          <span>Next-Gen Root Cause Reproduction Engine</span>
+          <span>Workspace-Scoped Investigations</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-tight">
@@ -82,13 +81,13 @@ export default function LandingPage() {
         </h1>
 
         <p className="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
-          Turn application failures into actionable investigations with AI-powered root cause analysis, reproducible test cases, and surgical patch generation.
+          Organize software investigations, track their status, and keep supporting text evidence together in a workspace.
         </p>
 
         {/* CTA Buttons */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
-            href="/investigations/new"
+            href="/register"
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 transition-all"
           >
             <Zap className="w-4 h-4 text-indigo-200" />
@@ -96,50 +95,50 @@ export default function LandingPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            href="/dashboard"
+            href="/login"
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#141724] hover:bg-[#1c2134] text-slate-200 font-medium text-sm border border-[#22283d] hover:border-slate-600 transition-all"
           >
-            <span>Explore Demo Dashboard</span>
+            <span>Sign in to your workspace</span>
             <ChevronRight className="w-4 h-4 text-slate-400" />
           </Link>
         </div>
 
-        {/* Badges / Metrics Row */}
+        {/* Current Platform Capabilities */}
         <div className="mt-14 pt-8 border-t border-[#1a1e2d] grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto text-left">
           <div className="p-3 rounded-xl bg-[#0e1017] border border-[#1e2235]">
-            <div className="text-xl font-bold text-white font-mono">94%</div>
-            <div className="text-xs text-slate-400 mt-0.5">Average Root Cause Confidence</div>
+            <div className="text-xl font-bold text-white font-mono">JWT</div>
+            <div className="text-xs text-slate-400 mt-0.5">Authenticated sessions</div>
           </div>
           <div className="p-3 rounded-xl bg-[#0e1017] border border-[#1e2235]">
-            <div className="text-xl font-bold text-white font-mono">1.4h</div>
-            <div className="text-xs text-slate-400 mt-0.5">Mean Time to Reproduction</div>
+            <div className="text-xl font-bold text-white font-mono">Roles</div>
+            <div className="text-xs text-slate-400 mt-0.5">Workspace authorization</div>
           </div>
           <div className="p-3 rounded-xl bg-[#0e1017] border border-[#1e2235]">
-            <div className="text-xl font-bold text-white font-mono">pytest &amp; Jest</div>
-            <div className="text-xs text-slate-400 mt-0.5">Automated Test Suites</div>
+            <div className="text-xl font-bold text-white font-mono">CRUD</div>
+            <div className="text-xs text-slate-400 mt-0.5">Investigation records</div>
           </div>
           <div className="p-3 rounded-xl bg-[#0e1017] border border-[#1e2235]">
-            <div className="text-xl font-bold text-white font-mono">pgvector RAG</div>
-            <div className="text-xs text-slate-400 mt-0.5">Ground-Truth Knowledge Base</div>
+            <div className="text-xl font-bold text-white font-mono">Text</div>
+            <div className="text-xs text-slate-400 mt-0.5">Evidence records</div>
           </div>
         </div>
       </section>
 
-      {/* Interactive Product Preview Section */}
+      {/* Static Product Preview Section */}
       <section id="preview" className="py-16 px-6 max-w-6xl mx-auto">
         <div className="text-center mb-8">
           <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">
-            Live Investigation Inspector
+            Illustrative Interface Preview
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
-            Real Developer Incident Reproduction
+            Investigation and Evidence Workspace
           </h2>
           <p className="text-sm text-slate-400 mt-1 max-w-xl mx-auto">
-            ReproForge extracts stack traces, normalizes logs, retrieves documentation via RAG, and produces high-confidence diagnoses.
+            This static example illustrates the interface only. Its sample incident is not live data; generated patches and tests are not implemented.
           </p>
         </div>
 
-        {/* Mock Inspector Card Window */}
+        {/* Illustrative, non-live sample card */}
         <div className="rounded-2xl border border-[#23293f] bg-[#0c0e16] shadow-2xl overflow-hidden">
           {/* Window Header */}
           <div className="px-5 py-3.5 bg-[#10131f] border-b border-[#1e2437] flex flex-wrap items-center justify-between gap-3">
@@ -174,34 +173,25 @@ export default function LandingPage() {
               1. Incident Overview
             </button>
             <button
-              onClick={() => setActiveTab("rootcause")}
-              className={`px-4 py-2.5 text-xs font-medium border-b-2 transition-colors ${
-                activeTab === "rootcause"
-                  ? "border-indigo-500 text-indigo-300"
-                  : "border-transparent text-slate-400 hover:text-slate-200"
-              }`}
+              type="button"
+              disabled
+              className="cursor-not-allowed px-4 py-2.5 text-xs font-medium text-slate-500"
             >
-              2. AI Root Cause &amp; Facts
+              Evidence Analysis (available in investigations)
             </button>
             <button
-              onClick={() => setActiveTab("diff")}
-              className={`px-4 py-2.5 text-xs font-medium border-b-2 transition-colors ${
-                activeTab === "diff"
-                  ? "border-indigo-500 text-indigo-300"
-                  : "border-transparent text-slate-400 hover:text-slate-200"
-              }`}
+              type="button"
+              disabled
+              className="cursor-not-allowed px-4 py-2.5 text-xs font-medium text-slate-500"
             >
-              3. Suggested Code Diff
+              Suggested Diff (Coming Soon)
             </button>
             <button
-              onClick={() => setActiveTab("test")}
-              className={`px-4 py-2.5 text-xs font-medium border-b-2 transition-colors ${
-                activeTab === "test"
-                  ? "border-indigo-500 text-indigo-300"
-                  : "border-transparent text-slate-400 hover:text-slate-200"
-              }`}
+              type="button"
+              disabled
+              className="cursor-not-allowed px-4 py-2.5 text-xs font-medium text-slate-500"
             >
-              4. Generated Pytest Case
+              Generated Tests (Coming Soon)
             </button>
           </div>
 
@@ -211,23 +201,23 @@ export default function LandingPage() {
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-3.5 rounded-xl bg-[#121522] border border-[#20263b]">
-                    <div className="text-[11px] text-slate-400 uppercase font-semibold">Failing Module</div>
-                    <div className="font-mono text-xs text-indigo-300 mt-1">app/db/session.py</div>
+                    <div className="text-[11px] text-slate-400 uppercase font-semibold">Workspace</div>
+                    <div className="font-mono text-xs text-indigo-300 mt-1">Example workspace</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#121522] border border-[#20263b]">
-                    <div className="text-[11px] text-slate-400 uppercase font-semibold">Identified Function</div>
-                    <div className="font-mono text-xs text-indigo-300 mt-1">get_async_session()</div>
+                    <div className="text-[11px] text-slate-400 uppercase font-semibold">Status</div>
+                    <div className="font-mono text-xs text-indigo-300 mt-1">Open</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#121522] border border-[#20263b]">
                     <div className="text-[11px] text-slate-400 uppercase font-semibold">Category</div>
-                    <div className="font-mono text-xs text-indigo-300 mt-1">Database / Connection Exhaustion</div>
+                    <div className="font-mono text-xs text-indigo-300 mt-1">Medium severity</div>
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#121522] border border-[#20263b]">
-                  <h4 className="text-xs font-semibold text-slate-200 mb-2">Submitted Bug Description</h4>
+                  <h4 className="text-xs font-semibold text-slate-200 mb-2">Example Description</h4>
                   <p className="text-xs text-slate-400 leading-relaxed font-mono">
-                    Under a load spike of 500 concurrent users streaming SSE endpoints, the PostgreSQL database pool hits pool_size=20 overflow=10 limit. New requests block on TimeoutError. Active connections in pg_stat_activity remain &apos;idle in transaction&apos;.
+                    Sample text only. Create an account and add an investigation to see records from your workspace.
                   </p>
                 </div>
               </div>
@@ -331,13 +321,13 @@ export default function LandingPage() {
       <section id="features" className="py-20 px-6 max-w-7xl mx-auto border-t border-[#1a1e2d]">
         <div className="text-center mb-14">
           <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">
-            Engine Capabilities
+            Current &amp; Planned Capabilities
           </span>
           <h2 className="text-3xl font-bold text-white mt-1">
-            Built for Engineers Who Value Root Causes Over Guesswork
+            An Honest Foundation for Investigation Workflows
           </h2>
           <p className="text-sm text-slate-400 mt-2 max-w-2xl mx-auto">
-            ReproForge does not invent facts. It combines evidence extraction, strict hypothesis verification, and automated test reproduction.
+            ReproForge organizes investigation evidence and provides structured, evidence-grounded analysis. Suggested fixes remain advisory; generated tests and patches are not yet available.
           </p>
         </div>
 
@@ -346,9 +336,9 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
               <Bug className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white mb-2">Deterministic Evidence Ingestion</h3>
+            <h3 className="text-base font-semibold text-white mb-2">Text Evidence Records</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Accepts application logs, Python/JS stack traces, curl commands, and code files. Extracts line numbers, file paths, and masks API tokens automatically.
+              Add text logs, stack traces, code snippets, API requests, and other evidence to an investigation. Binary file uploads are not supported.
             </p>
           </div>
 
@@ -356,9 +346,9 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
               <Database className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white mb-2">pgvector RAG Retrieval</h3>
+            <h3 className="text-base font-semibold text-white mb-2">Knowledge Retrieval (Coming Soon)</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Indexes your architecture docs, API specs, and runbooks. Ground truth is injected into LLM context with verified citations to prevent hallucinated fixes.
+              Knowledge-document upload, indexing, and retrieval are not connected to the current application.
             </p>
           </div>
 
@@ -366,9 +356,9 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
               <ShieldAlert className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white mb-2">Hypothesis Discipline</h3>
+            <h3 className="text-base font-semibold text-white mb-2">Workspace Authorization</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Clearly distinguishes observed facts, inferred causes, and suggested fixes. Never claims an issue is confirmed when evidence only supports a hypothesis.
+              The backend scopes investigation and evidence access to workspace membership and enforces roles for write and delete operations.
             </p>
           </div>
 
@@ -376,9 +366,9 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
               <FileCode className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white mb-2">Automated Reproduction Tests</h3>
+            <h3 className="text-base font-semibold text-white mb-2">Automated Reproduction (Coming Soon)</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Generates executable pytest or Vitest/Jest reproduction test suites with preconditions, inputs, and assertion checks to prevent regression.
+              Test generation and execution are not implemented.
             </p>
           </div>
 
@@ -386,9 +376,9 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
               <GitPullRequest className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white mb-2">Surgical Code Diff Viewer</h3>
+            <h3 className="text-base font-semibold text-white mb-2">Suggested Code Diffs (Coming Soon)</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Inspect suggested patches side-by-side or in unified diff format with potential side-effect warnings. Never modifies user repositories automatically.
+              The current application does not analyze repositories or generate patches.
             </p>
           </div>
 
@@ -396,9 +386,9 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
               <Lock className="w-5 h-5" />
             </div>
-            <h3 className="text-base font-semibold text-white mb-2">Zero-Execution Sandbox Policy</h3>
+            <h3 className="text-base font-semibold text-white mb-2">Text-Only Evidence Storage</h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              All logs and snippets are treated as untrusted data. No uploaded code is ever executed on application servers, preserving absolute infrastructure safety.
+              The evidence API stores bounded text and optional metadata. Binary uploads and code execution are not part of this implementation.
             </p>
           </div>
         </div>
@@ -411,40 +401,40 @@ export default function LandingPage() {
             Workflow Architecture
           </span>
           <h2 className="text-3xl font-bold text-white mt-1">
-            From Production Crash to Verified Fix in 4 Stages
+            Workspace Investigation Workflow
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="p-5 rounded-xl bg-[#0c0e16] border border-[#1e2235]">
             <div className="text-2xl font-mono font-bold text-indigo-500/40 mb-3">01</div>
-            <h4 className="text-sm font-semibold text-white mb-1.5">Evidence Submission</h4>
+            <h4 className="text-sm font-semibold text-white mb-1.5">Create an Investigation</h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Paste stack traces, raw log files, and failing endpoints. PII and secret tokens are stripped at the edge.
+              Create a workspace-scoped record with a title, description, and severity.
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[#0c0e16] border border-[#1e2235]">
             <div className="text-2xl font-mono font-bold text-indigo-500/40 mb-3">02</div>
-            <h4 className="text-sm font-semibold text-white mb-1.5">Contextual RAG Retrieval</h4>
+            <h4 className="text-sm font-semibold text-white mb-1.5">Attach Text Evidence</h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              PostgreSQL pgvector retrieves matching system architecture guides, schemas, and recent commits.
+              Add logs, traces, code snippets, API data, or references as evidence records.
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[#0c0e16] border border-[#1e2235]">
             <div className="text-2xl font-mono font-bold text-indigo-500/40 mb-3">03</div>
-            <h4 className="text-sm font-semibold text-white mb-1.5">Multi-Hypothesis Analysis</h4>
+            <h4 className="text-sm font-semibold text-white mb-1.5">Track Status</h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Gemini 1.5 analyzes execution paths, identifies the failing function, and ranks alternative hypotheses.
+              Update investigation status and severity through the authenticated API.
             </p>
           </div>
 
           <div className="p-5 rounded-xl bg-[#0c0e16] border border-[#1e2235]">
             <div className="text-2xl font-mono font-bold text-indigo-500/40 mb-3">04</div>
-            <h4 className="text-sm font-semibold text-white mb-1.5">Reproduction &amp; Patch</h4>
+            <h4 className="text-sm font-semibold text-white mb-1.5">Analyze the Evidence</h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Receive a runnable reproduction test case and surgical diff with quantified confidence scoring.
+              Review an evidence-grounded analysis. Knowledge retrieval, test generation, and code diffs are not yet available.
             </p>
           </div>
         </div>
@@ -455,32 +445,32 @@ export default function LandingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">
-              Enterprise Ready
+              Security &amp; Architecture
             </span>
             <h2 className="text-3xl font-bold text-white mt-1 mb-4">
               Designed for Security-Conscious Engineering Teams
             </h2>
             <p className="text-sm text-slate-400 leading-relaxed mb-6">
-              ReproForge never executes uploaded code or commands. Every workspace operates in total data isolation with strict role-based access control.
+              The current application stores text evidence and uses authenticated, workspace-scoped APIs with backend-enforced membership and roles.
             </p>
 
             <div className="space-y-3.5">
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
                 <span className="text-xs text-slate-300">
-                  <strong className="text-white">Workspace Data Isolation:</strong> Investigations and knowledge documents are strictly partitioned by tenant ID.
+                  <strong className="text-white">Workspace Access:</strong> Investigation and evidence APIs require workspace membership.
                 </span>
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
                 <span className="text-xs text-slate-300">
-                  <strong className="text-white">Secret Sanitization:</strong> High-entropy tokens, Bearer headers, and database credentials are automatically redacted.
+                  <strong className="text-white">Session Handling:</strong> The frontend stores access tokens in an HttpOnly cookie and proxies authenticated API requests server-side.
                 </span>
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
                 <span className="text-xs text-slate-300">
-                  <strong className="text-white">Zero Arbitrary Execution:</strong> Uploaded logs and code are parsed via AST and regex—never executed on the host.
+                  <strong className="text-white">No Binary Uploads:</strong> Evidence is sent as bounded text; file upload and execution APIs are not implemented.
                 </span>
               </div>
             </div>
@@ -494,19 +484,19 @@ export default function LandingPage() {
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-[#131622] border border-[#1e2437]">
                 <div className="text-slate-400 text-[10px]">Frontend</div>
-                <div className="font-semibold text-white mt-0.5">Next.js 15 (JSX / JavaScript)</div>
+                <div className="font-semibold text-white mt-0.5">Next.js 16 (JSX / JavaScript)</div>
               </div>
               <div className="p-3 rounded-lg bg-[#131622] border border-[#1e2437]">
                 <div className="text-slate-400 text-[10px]">Backend</div>
                 <div className="font-semibold text-white mt-0.5">FastAPI &amp; SQLAlchemy 2</div>
               </div>
               <div className="p-3 rounded-lg bg-[#131622] border border-[#1e2437]">
-                <div className="text-slate-400 text-[10px]">Vector Database</div>
-                <div className="font-semibold text-white mt-0.5">PostgreSQL + pgvector</div>
+                <div className="text-slate-400 text-[10px]">Database</div>
+                <div className="font-semibold text-white mt-0.5">PostgreSQL 16</div>
               </div>
               <div className="p-3 rounded-lg bg-[#131622] border border-[#1e2437]">
-                <div className="text-slate-400 text-[10px]">Reasoning Core</div>
-                <div className="font-semibold text-white mt-0.5">Google Gemini 1.5 Pro</div>
+                <div className="text-slate-400 text-[10px]">Session Boundary</div>
+                <div className="font-semibold text-white mt-0.5">HttpOnly Cookie + API Proxy</div>
               </div>
             </div>
           </div>
@@ -521,7 +511,7 @@ export default function LandingPage() {
               RF
             </div>
             <span className="font-medium text-slate-300">ReproForge</span>
-            <span className="text-slate-400">• Production AI Bug Investigation Platform</span>
+            <span className="text-slate-400">• Workspace Investigation Platform</span>
           </div>
 
           <div className="flex items-center gap-6">

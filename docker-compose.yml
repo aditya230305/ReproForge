@@ -6,15 +6,16 @@ services:
     container_name: reproforge-postgres
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgrespassword
-      POSTGRES_DB: reproforge
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+      POSTGRES_DB: ${POSTGRES_DB:-reproforge}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/01-init-pgvector.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-reproforge}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -26,12 +27,36 @@ services:
     container_name: reproforge-backend
     restart: always
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
-      DATABASE_URL: postgresql+asyncpg://postgres:postgrespassword@db:5432/reproforge
+      ENVIRONMENT: "${ENVIRONMENT:-development}"
+      DEBUG: "${DEBUG:-false}"
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+      POSTGRES_DB: ${POSTGRES_DB:-reproforge}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-reproforge-super-secret-key-change-in-prod}
-      CORS_ORIGINS: '["http://localhost:3000"]'
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-45}
+      GEMINI_MAX_INPUT_BYTES: ${GEMINI_MAX_INPUT_BYTES:-131072}
+      GEMINI_MAX_EVIDENCE_COUNT: ${GEMINI_MAX_EVIDENCE_COUNT:-10}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      VECTOR_DIMENSION: ${VECTOR_DIMENSION:-384}
+      MAX_KNOWLEDGE_FILE_BYTES: ${MAX_KNOWLEDGE_FILE_BYTES:-5242880}
+      MAX_KNOWLEDGE_PDF_PAGES: ${MAX_KNOWLEDGE_PDF_PAGES:-200}
+      MAX_KNOWLEDGE_TEXT_CHARACTERS: ${MAX_KNOWLEDGE_TEXT_CHARACTERS:-1000000}
+      MAX_KNOWLEDGE_CHUNKS_PER_DOCUMENT: ${MAX_KNOWLEDGE_CHUNKS_PER_DOCUMENT:-2000}
+      KNOWLEDGE_CHUNK_TARGET_TOKENS: ${KNOWLEDGE_CHUNK_TARGET_TOKENS:-800}
+      KNOWLEDGE_CHUNK_OVERLAP_TOKENS: ${KNOWLEDGE_CHUNK_OVERLAP_TOKENS:-120}
+      KNOWLEDGE_EMBEDDING_BATCH_SIZE: ${KNOWLEDGE_EMBEDDING_BATCH_SIZE:-32}
+      KNOWLEDGE_RETRIEVAL_TOP_K: ${KNOWLEDGE_RETRIEVAL_TOP_K:-5}
+      KNOWLEDGE_SIMILARITY_THRESHOLD: ${KNOWLEDGE_SIMILARITY_THRESHOLD:-0.25}
+      AI_REQUESTS_PER_HOUR: ${AI_REQUESTS_PER_HOUR:-20}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in the root .env file}
+      BACKEND_CORS_ORIGINS: '${BACKEND_CORS_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000"]}'
     depends_on:
       db:
         condition: service_healthy
@@ -45,11 +70,13 @@ services:
     container_name: reproforge-frontend
     restart: always
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+      BACKEND_API_URL: http://backend:8000/api/v1
     depends_on:
       - backend
 
 volumes:
   postgres_data:
+    name: reproforge_postgres_data

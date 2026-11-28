@@ -25,12 +25,21 @@ htmlcov/
 
 # Environment and Secrets (CRITICAL)
 .env
+.env.*
+!.env.example
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 *.pem
 *.key
+
+# Generated validation tooling
+.tsupgrader/
+
+# Local logs
+*.log
+logs/
 
 # OS
 .DS_Store

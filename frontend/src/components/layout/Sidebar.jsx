@@ -12,16 +12,14 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
-  Cpu,
-  Layers,
   Terminal,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/components/auth/AuthProvider";
 
 const NAV_ITEMS = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Investigations", href: "/investigations", icon: SearchCode, badge: "6 Open" },
+  { name: "Investigations", href: "/investigations", icon: SearchCode },
   { name: "New Investigation", href: "/investigations/new", icon: PlusCircle },
   { name: "Knowledge Base", href: "/knowledge", icon: BookOpen },
   { name: "Analytics", href: "/analytics", icon: BarChart3 },
@@ -30,7 +28,14 @@ const NAV_ITEMS = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { user, activeWorkspace } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
+  const initials = (user?.full_name || user?.email || "RF")
+    .split(/\s+|@/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
 
   // Keyboard shortcut to collapse sidebar (Cmd+B)
   useEffect(() => {
@@ -71,7 +76,7 @@ export function Sidebar() {
                   v1.0
                 </span>
               </div>
-              <span className="text-[11px] text-slate-400 font-normal">AI Bug Reproduction</span>
+              <span className="text-[11px] text-slate-400 font-normal">Investigation Workspace</span>
             </div>
           )}
         </Link>
@@ -117,11 +122,6 @@ export function Sidebar() {
               {!collapsed && (
                 <div className="flex items-center justify-between flex-1 truncate">
                   <span className="truncate">{item.name}</span>
-                  {item.badge && (
-                    <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono">
-                      {item.badge}
-                    </span>
-                  )}
                 </div>
               )}
 
@@ -129,7 +129,6 @@ export function Sidebar() {
               {collapsed && (
                 <div className="absolute left-full ml-3 px-2.5 py-1 bg-[#1a1e2d] text-slate-200 text-xs rounded-md shadow-xl border border-[#2a3048] whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50">
                   {item.name}
-                  {item.badge && <span className="ml-2 text-[10px] text-indigo-400">({item.badge})</span>}
                 </div>
               )}
             </Link>
@@ -137,31 +136,14 @@ export function Sidebar() {
         })}
       </div>
 
-      {/* Engine Status / System Health Widget */}
+      {/* Active Workspace */}
       {!collapsed && (
         <div className="p-3 mx-2 mb-3 rounded-xl bg-[#11131c] border border-[#1e2235] text-xs">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-medium text-slate-300 flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-              Engine Architecture
-            </span>
-            <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">
-              ONLINE
-            </span>
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            Active Workspace
           </div>
-          <div className="space-y-1.5 text-[11px] text-slate-400">
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1 text-slate-400">
-                <ShieldCheck className="w-3 h-3 text-emerald-500" /> Model
-              </span>
-              <span className="font-mono text-slate-300">Gemini 1.5 Pro</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1 text-slate-400">
-                <Layers className="w-3 h-3 text-indigo-400" /> Vector Index
-              </span>
-              <span className="font-mono text-slate-300">pgvector HNSW</span>
-            </div>
+          <div className="mt-1 truncate text-xs font-medium text-slate-200">
+            {activeWorkspace?.name || "Loading workspace…"}
           </div>
         </div>
       )}
@@ -169,12 +151,16 @@ export function Sidebar() {
       {/* User Profile Footer */}
       <div className="p-3 border-t border-[#1e2235] flex items-center gap-3">
         <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-950 border border-indigo-700/50 text-indigo-300 font-semibold text-xs flex-shrink-0">
-          AK
+          {initials}
         </div>
         {!collapsed && (
           <div className="flex flex-col min-w-0 flex-1">
-            <span className="text-xs font-medium text-slate-200 truncate">Aditya Kumar</span>
-            <span className="text-[10px] text-slate-400 truncate">Production Workspace</span>
+            <span className="text-xs font-medium text-slate-200 truncate">
+              {user?.full_name}
+            </span>
+            <span className="text-[10px] text-slate-400 truncate">
+              {user?.email}
+            </span>
           </div>
         )}
       </div>

@@ -2,10 +2,8 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
-    curl \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
@@ -14,6 +12,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+RUN groupadd --system reproforge \
+    && useradd --system --gid reproforge --home-dir /home/reproforge --create-home reproforge \
+    && chown -R reproforge:reproforge /app /home/reproforge
+
+USER reproforge
+
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["python", "-m", "app"]
