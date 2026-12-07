@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import {
   AreaChart,
   Area,
@@ -12,20 +12,6 @@ import {
 } from "recharts";
 
 export function ActivityTrendChart({ data }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <div className="h-64 flex items-center justify-center text-xs text-slate-400">
-        Loading activity data...
-      </div>
-    );
-  }
-
   return (
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">

@@ -1,23 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 
 export function ErrorDistributionChart({ data }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <div className="h-64 flex items-center justify-center text-xs text-slate-400">
-        Loading chart data...
-      </div>
-    );
-  }
-
   return (
     <div className="h-64 flex flex-col justify-between">
       <div className="h-44 w-full">
