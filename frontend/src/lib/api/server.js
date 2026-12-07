@@ -8,7 +8,11 @@ export function backendUrl(path) {
     process.env.NEXT_PUBLIC_API_URL ||
     "http://localhost:8000/api/v1";
   const base = new URL(configuredUrl);
-  const basePath = `${base.pathname.replace(/\/+$/, "")}/`;
+  const configuredPath = base.pathname.replace(/\/+$/, "");
+  const apiPath = configuredPath.endsWith("/api/v1")
+    ? configuredPath
+    : `${configuredPath}/api/v1`;
+  const basePath = `${apiPath}/`;
   base.pathname = basePath;
   return new URL(path.replace(/^\/+/, ""), base);
 }
