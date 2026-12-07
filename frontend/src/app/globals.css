@@ -1,15 +1,35 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
+  --canvas: #f7f7f2;
+  --surface: #ffffff;
+  --surface-raised: #f0f0e9;
+  --surface-hover: #e9eae2;
+  --line: #e4e4dc;
+  --ink: #24251f;
+  --muted: #686a60;
+  --quiet: #85867b;
+  --accent: #657344;
+  --accent-soft: #eef0e8;
+  --accent-ink: #ffffff;
+  --danger: #b5443c;
+}
+
+html[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #111210;
-  --panel: #191a17;
-  --panel-raised: #20211d;
-  --line: #30312c;
-  --text: #eeeee8;
-  --muted: #9b9c91;
-  --accent: #c7ef71;
-  --accent-ink: #222817;
+  --canvas: #171a19;
+  --surface: #202422;
+  --surface-raised: #1c201e;
+  --surface-hover: #2b312e;
+  --line: #333633;
+  --ink: #e7e8e4;
+  --muted: #b5b8b2;
+  --quiet: #9c9e99;
+  --accent: #a8c2b5;
+  --accent-soft: #26302b;
+  --accent-ink: #202422;
+  --danger: #f28b82;
 }
 
 * { box-sizing: border-box; border-color: var(--line); }
@@ -18,33 +38,76 @@ body {
   min-height: 100vh;
   margin: 0;
   background: var(--canvas);
-  color: var(--text);
+  color: var(--ink);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-::selection { background: #c7ef7140; color: white; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--ink); }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--canvas); }
-::-webkit-scrollbar-thumb { background: #41423b; border: 2px solid var(--canvas); border-radius: 999px; }
-
-/* A quiet, high-contrast product surface that also improves untouched route pages. */
-input, textarea, select {
-  color: var(--text);
-  background-color: var(--panel) !important;
-  border-color: var(--line) !important;
-  border-radius: 8px !important;
-}
-input::placeholder, textarea::placeholder { color: #77786e !important; }
-input:focus, textarea:focus, select:focus { border-color: #8cae50 !important; outline: none; }
+::-webkit-scrollbar-thumb { background: var(--quiet); border: 2px solid var(--canvas); border-radius: 999px; }
+input, textarea, select { color: var(--ink); background-color: var(--surface) !important; border-color: var(--line) !important; border-radius: 8px !important; }
+input::placeholder, textarea::placeholder { color: var(--quiet) !important; }
+input:focus, textarea:focus, select:focus { border-color: var(--accent) !important; outline: none; }
 a { text-underline-offset: 3px; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
+/* Preserve existing page layouts while giving every route shared theme tokens. */
+html[data-theme="light"] [class~="bg-[#08090d]"], html[data-theme="light"] [class~="bg-[#111210]"] { background-color: var(--canvas) !important; }
+html[data-theme="light"] [class~="bg-[#0c0d15]"], html[data-theme="light"] [class~="bg-[#0c0d14]"], html[data-theme="light"] [class~="bg-[#191a17]"], html[data-theme="light"] [class~="bg-[#10121d]"], html[data-theme="light"] [class~="bg-[#0f121d]"] { background-color: var(--surface) !important; }
+html[data-theme="light"] [class~="bg-[#080a11]"], html[data-theme="light"] [class~="bg-[#0d0f17]"], html[data-theme="light"] [class~="bg-[#121522]"], html[data-theme="light"] [class~="bg-[#141724]"], html[data-theme="light"] [class~="bg-[#141826]"], html[data-theme="light"] [class~="bg-[#141512]"] { background-color: var(--surface-raised) !important; }
+html[data-theme="light"] [class~="bg-[#151928]"], html[data-theme="light"] [class~="bg-[#161a28]"], html[data-theme="light"] [class~="bg-[#161a29]"], html[data-theme="light"] [class~="bg-[#20211d]"], html[data-theme="light"] [class~="bg-[#252620]"], html[data-theme="light"] [class~="bg-[#2b2c26]"] { background-color: var(--surface-hover) !important; }
+html[data-theme="light"] [class~="text-white"], html[data-theme="light"] [class~="text-[#eeeee8]"], html[data-theme="light"] [class~="text-[#e2e8f0]"], html[data-theme="light"] [class~="text-slate-100"], html[data-theme="light"] [class~="text-slate-200"], html[data-theme="light"] [class~="text-slate-300"] { color: var(--ink) !important; }
+html[data-theme="light"] [class~="text-slate-400"], html[data-theme="light"] [class~="text-slate-500"], html[data-theme="light"] [class~="text-slate-600"], html[data-theme="light"] [class~="text-[#aaa99f]"], html[data-theme="light"] [class~="text-[#9b9c91]"], html[data-theme="light"] [class~="text-[#85867b]"], html[data-theme="light"] [class~="text-[#77786e]"] { color: var(--muted) !important; }
+html[data-theme="light"] [class~="border-[#1e2235]"], html[data-theme="light"] [class~="border-[#252b42]"], html[data-theme="light"] [class~="border-[#1a1e2d]"], html[data-theme="light"] [class~="border-[#1e2335]"], html[data-theme="light"] [class~="border-[#202538]"], html[data-theme="light"] [class~="border-[#191d2c]"], html[data-theme="light"] [class~="border-[#30312c]"], html[data-theme="light"] [class~="border-[#383932]"], html[data-theme="light"] [class~="border-[#41423b]"] { border-color: var(--line) !important; }
+html[data-theme="light"] [class~="bg-indigo-600"], html[data-theme="light"] [class~="bg-indigo-500"], html[data-theme="light"] [class~="bg-gradient-to-r"] { background-color: var(--accent) !important; background-image: none !important; color: var(--accent-ink) !important; }
+html[data-theme="light"] [class~="text-indigo-300"], html[data-theme="light"] [class~="text-indigo-400"], html[data-theme="light"] [class~="text-indigo-500"], html[data-theme="light"] [class~="text-violet-300"] { color: var(--accent) !important; }
+html[data-theme="light"] [class~="bg-[#c7ef71]"], html[data-theme="light"] [class~="bg-[#d7f794]"], html[data-theme="light"] [class~="bg-indigo-600"] { background-color: var(--accent) !important; }
+html[data-theme="light"] [class~="text-[#c7ef71]"], html[data-theme="light"] [class~="text-[#c5c5bb]"] { color: var(--accent) !important; }
+html[data-theme="light"] [class~="text-[#222817]"] { color: var(--accent-ink) !important; }
+html[data-theme="light"] [class~="text-[#dddcd3]"] { color: var(--ink) !important; }
+html[data-theme="light"] [class~="text-rose-200"], html[data-theme="light"] [class~="text-rose-300"], html[data-theme="light"] [class~="text-rose-400"] { color: var(--danger) !important; }
+html[data-theme="light"] [class~="bg-rose-950\/20"] { background-color: #f8e9e6 !important; }
+html[data-theme="light"] [class~="text-emerald-300"], html[data-theme="light"] [class~="text-emerald-400"] { color: #4b6b42 !important; }
+
+html[data-theme="dark"] [class~="bg-[#08090d]"], html[data-theme="dark"] [class~="bg-[#111210]"] { background-color: var(--canvas) !important; }
+html[data-theme="dark"] [class~="bg-[#0c0d15]"], html[data-theme="dark"] [class~="bg-[#0c0d14]"], html[data-theme="dark"] [class~="bg-[#191a17]"], html[data-theme="dark"] [class~="bg-[#10121d]"], html[data-theme="dark"] [class~="bg-[#0f121d]"] { background-color: var(--surface) !important; }
+html[data-theme="dark"] [class~="bg-[#080a11]"], html[data-theme="dark"] [class~="bg-[#0d0f17]"], html[data-theme="dark"] [class~="bg-[#121522]"], html[data-theme="dark"] [class~="bg-[#141724]"], html[data-theme="dark"] [class~="bg-[#141826]"], html[data-theme="dark"] [class~="bg-[#141512]"] { background-color: var(--surface-raised) !important; }
+html[data-theme="dark"] [class~="bg-[#151928]"], html[data-theme="dark"] [class~="bg-[#161a28]"], html[data-theme="dark"] [class~="bg-[#161a29]"], html[data-theme="dark"] [class~="bg-[#20211d]"], html[data-theme="dark"] [class~="bg-[#252620]"], html[data-theme="dark"] [class~="bg-[#2b2c26]"] { background-color: var(--surface-hover) !important; }
+html[data-theme="dark"] [class~="text-white"], html[data-theme="dark"] [class~="text-[#eeeee8]"], html[data-theme="dark"] [class~="text-[#e2e8f0]"], html[data-theme="dark"] [class~="text-slate-100"], html[data-theme="dark"] [class~="text-slate-200"], html[data-theme="dark"] [class~="text-slate-300"] { color: var(--ink) !important; }
+html[data-theme="dark"] [class~="text-slate-400"], html[data-theme="dark"] [class~="text-slate-500"], html[data-theme="dark"] [class~="text-slate-600"], html[data-theme="dark"] [class~="text-[#aaa99f]"], html[data-theme="dark"] [class~="text-[#9b9c91]"], html[data-theme="dark"] [class~="text-[#85867b]"], html[data-theme="dark"] [class~="text-[#77786e]"] { color: var(--muted) !important; }
+html[data-theme="dark"] [class~="border-[#1e2235]"], html[data-theme="dark"] [class~="border-[#252b42]"], html[data-theme="dark"] [class~="border-[#1a1e2d]"], html[data-theme="dark"] [class~="border-[#1e2335]"], html[data-theme="dark"] [class~="border-[#202538]"], html[data-theme="dark"] [class~="border-[#191d2c]"], html[data-theme="dark"] [class~="border-[#30312c]"], html[data-theme="dark"] [class~="border-[#383932]"], html[data-theme="dark"] [class~="border-[#41423b]"] { border-color: var(--line) !important; }
+html[data-theme="dark"] [class~="bg-indigo-600"], html[data-theme="dark"] [class~="bg-indigo-500"], html[data-theme="dark"] [class~="bg-gradient-to-r"] { background-color: var(--accent) !important; background-image: none !important; color: var(--accent-ink) !important; }
+html[data-theme="dark"] [class~="text-indigo-300"], html[data-theme="dark"] [class~="text-indigo-400"], html[data-theme="dark"] [class~="text-indigo-500"], html[data-theme="dark"] [class~="text-violet-300"] { color: var(--accent) !important; }
+html[data-theme="dark"] [class~="bg-[#c7ef71]"], html[data-theme="dark"] [class~="bg-[#d7f794]"], html[data-theme="dark"] [class~="bg-indigo-600"] { background-color: var(--accent) !important; }
+html[data-theme="dark"] [class~="text-[#c7ef71]"] { color: var(--accent) !important; }
+html[data-theme="dark"] [class~="text-[#222817]"] { color: var(--accent-ink) !important; }
+html[data-theme="dark"] [class~="text-rose-200"], html[data-theme="dark"] [class~="text-rose-300"], html[data-theme="dark"] [class~="text-rose-400"] { color: var(--danger) !important; }
+html[data-theme="dark"] [class~="bg-rose-950\/20"] { background-color: #492a28 !important; }
+html[data-theme="dark"] [class~="text-emerald-300"], html[data-theme="dark"] [class~="text-emerald-400"] { color: #9cc292 !important; }
+
+.rf-shell-status { background:var(--canvas);color:var(--ink); }
+.rf-shell-panel { border-color:var(--line);background:var(--surface); }
+.rf-shell-mark { background:var(--accent);color:var(--accent-ink); }
+.rf-shell-muted { color:var(--muted); }
+.rf-app-shell { background:var(--canvas);color:var(--ink); }
+.rf-sidebar { background:var(--surface-raised);border-color:var(--line); }
+.rf-nav-item { color:var(--muted); }
+.rf-nav-item:hover { background:var(--surface-hover);color:var(--ink); }
+.rf-nav-item[aria-current="page"] { background:var(--accent-soft);color:var(--accent); }
+.rf-workspace-box { border-color:var(--line);background:var(--surface); }
+.rf-topnav { background:color-mix(in srgb,var(--canvas) 94%,transparent);border-color:var(--line); }
+.rf-topnav button:hover { background:var(--surface-hover); }
+.rf-theme-button { color:var(--muted);border-color:var(--line); }
+.rf-theme-button:hover { color:var(--ink);background:var(--surface-hover); }
+.rf-primary-button { background:var(--accent);color:var(--accent-ink); }
+.rf-primary-button:hover { filter:brightness(1.06); }
+.rf-popover { background:var(--surface);border-color:var(--line); }
+.rf-popover button:hover { background:var(--surface-hover); }
+.rf-avatar { background:var(--surface-hover);border-color:var(--line);color:var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important; } }

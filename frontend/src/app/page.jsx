@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Check, ChevronRight, Database, FileSearch, Shield, Terminal } from "lucide-react";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 const workflow = [
   { number: "01", title: "Capture the incident", copy: "Create a durable investigation record with severity, status, and the context your team needs.", icon: FileSearch },
@@ -13,7 +14,7 @@ export default function LandingPage() {
       <header className="border-b border-[#30312c]">
         <nav className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-lg bg-[#c7ef71] text-sm font-bold text-[#222817]">R</span><span className="text-sm font-semibold tracking-tight">ReproForge</span></Link>
-          <div className="flex items-center gap-2"><Link href="/login" className="rounded-md px-3 py-2 text-sm text-[#aaa99f] hover:text-white">Sign in</Link><Link href="/register" className="flex items-center gap-2 rounded-md bg-[#c7ef71] px-3.5 py-2.5 text-sm font-semibold text-[#222817] hover:bg-[#d7f794]">Create account <ArrowUpRight size={15} /></Link></div>
+          <div className="flex items-center gap-2"><ThemeToggle /><Link href="/login" className="rounded-md px-3 py-2 text-sm text-[#aaa99f] hover:text-white">Sign in</Link><Link href="/register" className="flex items-center gap-2 rounded-md bg-[#c7ef71] px-3.5 py-2.5 text-sm font-semibold text-[#222817] hover:bg-[#d7f794]">Create account <ArrowUpRight size={15} /></Link></div>
         </nav>
       </header>
 

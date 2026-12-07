@@ -8,12 +8,12 @@ import { TopNav } from "./TopNav";
 
 function StatusScreen({ title, detail, action, onAction, busy = false }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#111210] px-5 text-[#eeeee8]">
-      <section className="w-full max-w-md rounded-2xl border border-[#30312c] bg-[#191a17] p-7 text-center">
-        <div className="mx-auto mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[#c7ef71] text-lg font-semibold text-[#222817]">R</div>
+    <main className="rf-shell-status flex min-h-screen items-center justify-center px-5">
+      <section className="rf-shell-panel w-full max-w-md rounded-2xl border p-7 text-center">
+        <div className="rf-shell-mark mx-auto mb-5 grid h-11 w-11 place-items-center rounded-xl text-lg font-semibold">R</div>
         <h1 className="text-lg font-semibold">{title}</h1>
-        <p className="mt-2 text-sm leading-6 text-[#9b9c91]">{detail}</p>
-        {action && <button onClick={onAction} disabled={busy} className="mt-5 rounded-lg bg-[#c7ef71] px-4 py-2.5 text-sm font-semibold text-[#222817] disabled:opacity-60">{busy ? "Retrying…" : action}</button>}
+        <p className="rf-shell-muted mt-2 text-sm leading-6">{detail}</p>
+        {action && <button onClick={onAction} disabled={busy} className="rf-primary-button mt-5 rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-60">{busy ? "Retrying…" : action}</button>}
       </section>
     </main>
   );
@@ -35,7 +35,7 @@ export function AppShell({ children }) {
   if (workspaceError && workspaces.length === 0) return <StatusScreen title="Your workspaces didn’t load" detail={workspaceError} action="Try again" onAction={refreshWorkspaces} />;
 
   return (
-    <div className="min-h-screen bg-[#111210] text-[#eeeee8] md:flex">
+    <div className="rf-app-shell min-h-screen md:flex">
       <Sidebar />
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
         <TopNav />
