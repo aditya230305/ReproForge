@@ -43,7 +43,7 @@ export default function NewInvestigationPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-3xl space-y-6">
+      <div className="rf-content-page mx-auto max-w-3xl space-y-6">
         <div className="border-b border-[#1a1e2d] pb-4">
           <Link
             href="/investigations"

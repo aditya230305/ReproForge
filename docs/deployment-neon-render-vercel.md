@@ -1,6 +1,6 @@
 # Neon + Render + Vercel deployment
 
-This guide deploys the existing Next.js frontend to Vercel, the FastAPI backend to Render, and PostgreSQL with pgvector to Neon. It does not change application architecture or run migrations automatically at startup.
+This guide deploys the Next.js frontend to Vercel, the FastAPI backend to Render, and PostgreSQL with pgvector to Neon. The Render start command applies forward Alembic migrations before accepting traffic.
 
 ## 1. Create the Neon database
 
@@ -12,7 +12,7 @@ This guide deploys the existing Next.js frontend to Vercel, the FastAPI backend 
 
 Neon supports pgvector on its plans. Migration `0004_knowledge_retrieval` creates the `vector` extension if needed and installs the vector schema and index. No database or volume reset is required.
 
-The application uses SQLAlchemy's `postgresql+asyncpg` driver. For the pooled Neon URL, change its scheme from `postgresql://` to `postgresql+asyncpg://` and retain its hostname, credentials, database, and query parameters. The settings layer converts Neon `sslmode` into asyncpg's `ssl` option and removes libpq-only `channel_binding` from the async URL; asyncpg still requires TLS but does not support libpq's separate channel-binding parameter. It derives the synchronous migration URL from the original settings URL; set `SYNC_DATABASE_URL` explicitly to Neon’s **direct** endpoint so migrations do not run through PgBouncer.
+The application uses SQLAlchemy's `postgresql+asyncpg` driver. For the pooled Neon URL, change its scheme from `postgresql://` to `postgresql+asyncpg://` and retain its hostname, credentials, database, and query parameters. The settings layer converts Neon `sslmode` into asyncpg's `ssl` option and removes libpq-only `channel_binding` from the async URL; asyncpg still requires TLS but does not support libpq's separate channel-binding parameter. Set `SYNC_DATABASE_URL` explicitly to Neon’s **direct** endpoint so migrations do not run through PgBouncer.
 
 Use the direct URL with the `postgresql+psycopg2://` scheme for `SYNC_DATABASE_URL`. It may retain Neon’s `sslmode=require` and `channel_binding=require` parameters.
 
@@ -53,14 +53,14 @@ Set these Render environment variables. Enter real credentials only in the Rende
 
 ### Apply migrations before serving traffic
 
-Free Render web services do not provide shell access or one-off jobs. Apply migrations from a trusted local machine or CI runner with network access to Neon, before relying on the deployed service. In the ignored local `.env` file, set the pooled `DATABASE_URL` and direct `SYNC_DATABASE_URL` values above, then run:
+Free Render web services do not provide shell access or one-off jobs. The backend startup script applies forward Alembic migrations before starting the API, using the direct `SYNC_DATABASE_URL` configured in Render. Set both the pooled `DATABASE_URL` and direct `SYNC_DATABASE_URL` values above. You can also apply them locally from the backend directory:
 
 ```bash
 cd backend
 alembic upgrade head
 ```
 
-This applies the existing forward migration chain. Review migration changes before applying them to any database containing important data. The application does not run schema migrations during startup.
+This applies the existing forward migration chain. Review migration changes before applying them to any database containing important data. On Render, the same command runs before the app starts, and a migration failure prevents the service from serving requests.
 
 ## 3. Deploy the frontend to Vercel
 

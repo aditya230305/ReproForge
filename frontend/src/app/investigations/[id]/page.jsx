@@ -265,7 +265,7 @@ export default function InvestigationDetailPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-6xl space-y-5">
+      <div className="rf-content-page mx-auto max-w-6xl space-y-5">
         <div className="flex flex-col justify-between gap-4 border-b border-[#1a1e2d] pb-4 sm:flex-row sm:items-start">
           <div className="min-w-0">
             <Link

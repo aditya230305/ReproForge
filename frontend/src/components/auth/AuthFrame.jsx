@@ -4,20 +4,20 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export function AuthFrame({ children, title, description }) {
   return (
-    <main className="min-h-screen bg-[#08090d] px-4 py-12 text-slate-100">
-      <div className="mx-auto w-full max-w-md">
+    <main className="min-h-screen bg-[var(--canvas)] px-4 py-10 text-[var(--ink)] sm:py-14">
+      <div className="mx-auto w-full max-w-[440px]">
         <div className="mb-8 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600">
-            <Terminal className="h-5 w-5 text-white" />
+          <span className="rf-shell-mark flex h-9 w-9 items-center justify-center rounded-[10px]">
+            <Terminal className="h-5 w-5" />
           </span>
-          <span className="font-semibold text-white">ReproForge</span>
+          <span className="font-semibold">ReproForge</span>
         </Link>
         <ThemeToggle />
         </div>
-        <section className="rounded-2xl border border-[#1e2235] bg-[#0c0d15] p-6 shadow-xl sm:p-8">
-          <h1 className="text-xl font-bold text-white">{title}</h1>
-          <p className="mt-1 text-xs leading-relaxed text-slate-400">
+        <section className="rf-dashboard-panel rounded-xl p-6 shadow-sm sm:p-9">
+          <h1 className="text-[25px] font-semibold tracking-[-.035em]">{title}</h1>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
             {description}
           </p>
           <div className="mt-6">{children}</div>
