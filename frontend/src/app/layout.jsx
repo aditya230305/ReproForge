@@ -3,9 +3,9 @@ import { AuthProvider } from "@/components/auth/AuthProvider";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
 export const metadata = {
-  title: "ReproForge — Investigation Workspace",
+  title: "ReproForge — Keep investigations clear and traceable",
   description:
-    "Organize software investigations and their supporting evidence in workspace-scoped projects.",
+    "Capture production issues, connect logs and traces, and review evidence-grounded debugging leads in one private engineering workspace.",
   icons: {
     icon: "/favicon.ico",
   },

@@ -54,15 +54,15 @@ export default function RegisterPage() {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-950/20 p-3 text-xs text-rose-200"
+        className="rf-auth-error mb-5 flex items-center gap-2 rounded-xl p-3.5 text-sm"
         >
           <AlertCircle className="h-4 w-4 shrink-0" />
           {error}
         </div>
       )}
       <form onSubmit={handleSubmit} className="space-y-4">
-        <label className="block text-xs font-medium text-slate-300">
-          Full name
+        <label className="rf-auth-label block">
+          <span className="rf-auth-field-name">Full name</span>
           <input
             type="text"
             autoComplete="name"
@@ -71,21 +71,21 @@ export default function RegisterPage() {
             maxLength={200}
             value={fullName}
             onChange={(event) => setFullName(event.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-[#252b42] bg-[#10121d] px-3 py-2.5 text-sm text-white focus:border-indigo-500/50 focus:outline-none"
+            className="rf-auth-input mt-2 block w-full rounded-xl px-3.5 py-3 text-sm"
           />
         </label>
-        <label className="block text-xs font-medium text-slate-300">
-          Email
+        <label className="rf-auth-label block">
+          <span className="rf-auth-field-name">Email address</span>
           <input
             type="email"
             autoComplete="email"
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-[#252b42] bg-[#10121d] px-3 py-2.5 text-sm text-white focus:border-indigo-500/50 focus:outline-none"
+            className="rf-auth-input mt-2 block w-full rounded-xl px-3.5 py-3 text-sm"
           />
         </label>
-        <label className="block text-xs font-medium text-slate-300">
+        <label className="rf-auth-label block">
           Password
           <input
             type="password"
@@ -95,13 +95,13 @@ export default function RegisterPage() {
             maxLength={128}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-[#252b42] bg-[#10121d] px-3 py-2.5 text-sm text-white focus:border-indigo-500/50 focus:outline-none"
+            className="rf-auth-input mt-2 block w-full rounded-xl px-3.5 py-3 text-sm"
           />
-          <span className="mt-1 block text-[10px] text-slate-500">
+          <span className="rf-auth-help mt-1.5 block text-[10px]">
             At least 12 characters; no more than 72 UTF-8 bytes.
           </span>
         </label>
-        <label className="block text-xs font-medium text-slate-300">
+        <label className="rf-auth-label block">
           Confirm password
           <input
             type="password"
@@ -109,20 +109,20 @@ export default function RegisterPage() {
             required
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-[#252b42] bg-[#10121d] px-3 py-2.5 text-sm text-white focus:border-indigo-500/50 focus:outline-none"
+            className="rf-auth-input mt-2 block w-full rounded-xl px-3.5 py-3 text-sm"
           />
         </label>
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+          className="rf-auth-submit rf-primary-button flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-60"
         >
           {submitting ? "Creating account…" : "Create account"}
         </button>
       </form>
-      <p className="mt-5 text-center text-xs text-slate-400">
+      <p className="rf-auth-switch mt-6 text-center text-sm">
         Already registered?{" "}
-        <Link href="/login" className="text-indigo-300 hover:text-indigo-200">
+        <Link href="/login" className="font-semibold">
           Sign in
         </Link>
       </p>

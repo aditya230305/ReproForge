@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import { AuthFrame } from "@/components/auth/AuthFrame";
 import { useAuth } from "@/components/auth/AuthProvider";
 
@@ -24,6 +24,7 @@ function LoginForm() {
   const { login, authStatus } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -58,7 +59,7 @@ function LoginForm() {
       {registered && (
         <p
           role="status"
-          className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3 text-xs text-emerald-200"
+          className="rf-auth-status mb-5 rounded-xl p-3.5 text-sm"
         >
           Account created. Sign in to continue.
         </p>
@@ -66,46 +67,52 @@ function LoginForm() {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-950/20 p-3 text-xs text-rose-200"
+          className="rf-auth-error mb-5 flex items-center gap-2 rounded-xl p-3.5 text-sm"
         >
           <AlertCircle className="h-4 w-4 shrink-0" />
           {error}
         </div>
       )}
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <label className="block text-xs font-medium text-slate-300">
-          Email
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <label className="rf-auth-label block">
+          <span className="rf-auth-field-name"><Mail size={14}/> Email address</span>
           <input
             type="email"
             autoComplete="email"
+            placeholder="you@company.com"
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-[#252b42] bg-[#10121d] px-3 py-2.5 text-sm text-white focus:border-indigo-500/50 focus:outline-none"
+            className="rf-auth-input mt-2 block w-full rounded-xl px-3.5 py-3 text-sm"
           />
         </label>
-        <label className="block text-xs font-medium text-slate-300">
-          Password
-          <input
-            type="password"
-            autoComplete="current-password"
-            required
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            className="mt-1.5 block w-full rounded-xl border border-[#252b42] bg-[#10121d] px-3 py-2.5 text-sm text-white focus:border-indigo-500/50 focus:outline-none"
-          />
+        <label className="rf-auth-label block">
+          <span className="rf-auth-field-name"><LockKeyhole size={14}/> Password</span>
+          <span className="rf-auth-password-wrap mt-2 flex items-center rounded-xl">
+            <input
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              className="rf-auth-input min-w-0 flex-1 rounded-xl px-3.5 py-3 text-sm"
+            />
+            <button type="button" className="rf-auth-reveal" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((visible) => !visible)}>{showPassword ? <EyeOff size={16}/> : <Eye size={16}/>}</button>
+          </span>
         </label>
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+          className="rf-auth-submit rf-primary-button flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold disabled:cursor-wait disabled:opacity-60"
         >
-          {submitting ? "Signing in…" : "Sign in"}
+          {submitting ? "Signing in…" : "Sign in to your workspace"}
+          {!submitting && <ArrowRight size={15}/>}
         </button>
       </form>
-      <p className="mt-5 text-center text-xs text-slate-400">
+      <p className="rf-auth-switch mt-6 text-center text-sm">
         New to ReproForge?{" "}
-        <Link href="/register" className="text-indigo-300 hover:text-indigo-200">
+        <Link href="/register" className="font-semibold">
           Create an account
         </Link>
       </p>
