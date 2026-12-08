@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from collections.abc import Callable
 
 from google import genai
@@ -23,6 +24,8 @@ _PLACEHOLDER_KEYS = {
     "your_api_key",
     "replace-with-a-secure-api-key",
 }
+
+logger = logging.getLogger(__name__)
 
 
 def _status_code(error: Exception) -> int | None:
@@ -85,7 +88,15 @@ class GeminiProvider:
         except TimeoutError:
             provider_error = AnalysisProviderTimeout()
         except Exception as exc:
-            if _status_code(exc) == 429:
+            status_code = _status_code(exc)
+            logger.warning(
+                "Gemini request failed",
+                extra={
+                    "provider_error_type": type(exc).__name__,
+                    "provider_status_code": status_code,
+                },
+            )
+            if status_code == 429:
                 provider_error = AnalysisProviderRateLimited()
             elif "timeout" in type(exc).__name__.lower():
                 provider_error = AnalysisProviderTimeout()

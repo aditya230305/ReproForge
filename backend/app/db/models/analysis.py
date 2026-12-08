@@ -91,7 +91,9 @@ class AnalysisRun(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         server_default=text("'[]'"),
     )
     result: Mapped[dict[str, object] | None] = mapped_column(
-        JSON().with_variant(JSONB(), "postgresql"),
+        JSON(none_as_null=True).with_variant(
+            JSONB(none_as_null=True), "postgresql"
+        ),
     )
     error_code: Mapped[str | None] = mapped_column(String(80))
     error_message: Mapped[str | None] = mapped_column(Text)
