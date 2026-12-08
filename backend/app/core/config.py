@@ -39,7 +39,8 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     GEMINI_API_KEY: SecretStr | None = None
-    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_MODEL: str = "gemini-3.8-flash"
+    GEMINI_FALLBACK_MODELS: str = "gemini-3.5-flash-lite"
     GEMINI_TIMEOUT_SECONDS: int = 45
     GEMINI_MAX_INPUT_BYTES: int = 131_072
     GEMINI_MAX_EVIDENCE_COUNT: int = 10
