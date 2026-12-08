@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 from collections.abc import Callable
 
@@ -59,6 +60,7 @@ class GeminiProvider:
                 if model.strip()
             )
         )
+        self.model_used = self.model
 
     async def analyze(self, context: AnalysisContext) -> AnalysisResult:
         secret = self._settings.GEMINI_API_KEY
@@ -89,21 +91,38 @@ class GeminiProvider:
             async_client = client.aio
             response = None
             for index, model in enumerate(self.models):
+                is_primary_model = index == 0
                 try:
                     response = await asyncio.wait_for(
                         async_client.models.generate_content(
                             model=model,
                             contents=context.model_dump_json(),
                             config=types.GenerateContentConfig(
-                                system_instruction=SYSTEM_PROMPT,
+                                system_instruction=(
+                                    SYSTEM_PROMPT
+                                    if is_primary_model
+                                    else (
+                                        f"{SYSTEM_PROMPT}\n\n"
+                                        "OUTPUT JSON SCHEMA (follow exactly):\n"
+                                        + json.dumps(
+                                            AnalysisResult.model_json_schema(),
+                                            separators=(",", ":"),
+                                        )
+                                    )
+                                ),
                                 response_mime_type="application/json",
-                                response_json_schema=AnalysisResult.model_json_schema(),
+                                response_json_schema=(
+                                    AnalysisResult.model_json_schema()
+                                    if is_primary_model
+                                    else None
+                                ),
                                 temperature=0.2,
                                 max_output_tokens=8192,
                             ),
                         ),
                         timeout=self._settings.GEMINI_TIMEOUT_SECONDS,
                     )
+                    self.model_used = model
                     if model != self.model:
                         logger.info(
                             "Gemini fallback model succeeded: primary=%s fallback=%s",

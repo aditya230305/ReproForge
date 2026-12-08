@@ -165,6 +165,7 @@ async def analyze_investigation(
     provider_started = time.perf_counter()
     try:
         result = await provider.analyze(context)
+        run.model = getattr(provider, "model_used", provider.model)
         if not isinstance(result, AnalysisResult):
             result = AnalysisResult.model_validate(result)
         _validate_analysis_references(

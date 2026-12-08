@@ -153,6 +153,10 @@ def test_server_error_uses_configured_fallback_model() -> None:
         "gemini-test-model",
         "gemini-3.5-flash-lite",
     ]
+    fallback_config = generate_content.await_args_list[1].kwargs["config"]
+    assert fallback_config.response_json_schema is None
+    assert "OUTPUT JSON SCHEMA" in fallback_config.system_instruction
+    assert provider.model_used == "gemini-3.5-flash-lite"
 
 
 def test_malformed_gemini_json_is_rejected() -> None:
