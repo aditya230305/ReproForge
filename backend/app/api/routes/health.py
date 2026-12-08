@@ -26,7 +26,7 @@ class ReadinessResponse(BaseModel):
 
 
 class AIHealthResponse(BaseModel):
-    gemini_configured: bool
+    groq_configured: bool
     embedding_model_loaded: bool
 
 
@@ -58,18 +58,18 @@ async def readiness_check(
 
 @router.get("/health/ai", response_model=AIHealthResponse)
 async def ai_health_check() -> AIHealthResponse:
-    key = settings.GEMINI_API_KEY
-    gemini_configured = bool(
+    key = settings.GROQ_API_KEY
+    groq_configured = bool(
         key
         and key.get_secret_value().strip().lower()
         not in {
             "",
-            "your_gemini_api_key_here",
+            "your_groq_api_key_here",
             "your_api_key",
             "replace-with-a-secure-api-key",
         }
     )
     return AIHealthResponse(
-        gemini_configured=gemini_configured,
+        groq_configured=groq_configured,
         embedding_model_loaded=is_embedding_model_loaded(),
     )

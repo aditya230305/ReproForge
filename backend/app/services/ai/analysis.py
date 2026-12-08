@@ -47,10 +47,10 @@ async def analyze_investigation(
     evidence = await list_evidence(
         session,
         investigation.id,
-        limit=settings.GEMINI_MAX_EVIDENCE_COUNT + 1,
+        limit=settings.AI_MAX_EVIDENCE_COUNT + 1,
         offset=0,
     )
-    if len(evidence) > settings.GEMINI_MAX_EVIDENCE_COUNT:
+    if len(evidence) > settings.AI_MAX_EVIDENCE_COUNT:
         raise AnalysisInputError(
             "This investigation has too many evidence records for one analysis. "
             "Narrow the evidence set and try again."
@@ -127,7 +127,7 @@ async def analyze_investigation(
         for item in knowledge_results
     ]
     context.knowledge = knowledge_inputs
-    if len(context.model_dump_json().encode("utf-8")) > settings.GEMINI_MAX_INPUT_BYTES:
+    if len(context.model_dump_json().encode("utf-8")) > settings.AI_MAX_INPUT_BYTES:
         raise AnalysisInputError(
             "The investigation evidence and retrieved context exceed the configured "
             "analysis input limit. Shorten the evidence or reduce the retrieval context."

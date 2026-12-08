@@ -4,17 +4,14 @@ from uuid import uuid4
 
 import httpx
 import pytest
-from pydantic import SecretStr
-
 from app.api.deps.analysis import get_analysis_provider
-from app.core.config import Settings, settings
+from app.core.config import Settings
 from app.schemas.analysis import AnalysisContext, AnalysisInputEvidence
 from app.services.ai.exceptions import (
     AnalysisProviderInvalidResponse,
     AnalysisProviderRateLimited,
     AnalysisProviderUnavailable,
 )
-from app.services.ai.gemini import GeminiProvider
 from app.services.ai.groq import GroqProvider, _groq_json_schema
 from tests.helpers import make_analysis_result
 
@@ -96,12 +93,13 @@ def test_groq_sends_strict_schema_and_validates_analysis_result() -> None:
 
 
 def test_groq_requires_api_key() -> None:
-    provider = GroqProvider(configuration=_settings(None))
+    for api_key in (None, "your_groq_api_key_here"):
+        provider = GroqProvider(configuration=_settings(api_key))
 
-    with pytest.raises(AnalysisProviderUnavailable) as error:
-        asyncio.run(provider.analyze(_context(str(uuid4()), "startup failed")))
+        with pytest.raises(AnalysisProviderUnavailable) as error:
+            asyncio.run(provider.analyze(_context(str(uuid4()), "startup failed")))
 
-    assert "GROQ_API_KEY" in error.value.public_message
+        assert "GROQ_API_KEY" in error.value.public_message
 
 
 def test_groq_rate_limit_is_mapped_to_safe_provider_error() -> None:
@@ -144,15 +142,5 @@ def test_groq_schema_expands_refs_and_requires_every_object_field() -> None:
     visit(schema)
 
 
-def test_auto_provider_uses_groq_when_key_is_configured(monkeypatch) -> None:
-    monkeypatch.setattr(settings, "AI_PROVIDER", "auto")
-    monkeypatch.setattr(settings, "GROQ_API_KEY", SecretStr("test-key"))
-
+def test_groq_is_the_only_analysis_provider() -> None:
     assert isinstance(get_analysis_provider(), GroqProvider)
-
-
-def test_auto_provider_keeps_gemini_when_groq_key_is_missing(monkeypatch) -> None:
-    monkeypatch.setattr(settings, "AI_PROVIDER", "auto")
-    monkeypatch.setattr(settings, "GROQ_API_KEY", None)
-
-    assert isinstance(get_analysis_provider(), GeminiProvider)

@@ -71,7 +71,12 @@ class GroqProvider:
     async def analyze(self, context: AnalysisContext) -> AnalysisResult:
         secret = self._settings.GROQ_API_KEY
         api_key = secret.get_secret_value().strip() if secret is not None else ""
-        if not api_key:
+        if api_key.lower() in {
+            "",
+            "your_groq_api_key_here",
+            "your_api_key",
+            "replace-with-a-secure-api-key",
+        }:
             raise AnalysisProviderUnavailable(
                 "Groq is not configured. Set GROQ_API_KEY in the backend "
                 "environment to enable Groq analysis."

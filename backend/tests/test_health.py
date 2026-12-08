@@ -71,7 +71,7 @@ def test_ai_health_reports_configuration_without_exposing_secrets(
 ) -> None:
     from app.core.config import settings
 
-    monkeypatch.setattr(settings, "GEMINI_API_KEY", SecretStr("test-secret"))
+    monkeypatch.setattr(settings, "GROQ_API_KEY", SecretStr("test-secret"))
     monkeypatch.setattr(
         "app.api.routes.health.is_embedding_model_loaded",
         lambda: True,
@@ -82,7 +82,7 @@ def test_ai_health_reports_configuration_without_exposing_secrets(
 
     assert response.status_code == 200
     assert response.json() == {
-        "gemini_configured": True,
+        "groq_configured": True,
         "embedding_model_loaded": True,
     }
     assert "test-secret" not in response.text

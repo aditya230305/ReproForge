@@ -9,7 +9,7 @@
 
 ReproForge is a developer-focused investigation workspace for software engineers and site reliability teams.
 
-The frontend connects to backend authentication, workspace management, investigations, text evidence, evidence-grounded Gemini analysis, and workspace-scoped knowledge retrieval.
+The frontend connects to backend authentication, workspace management, investigations, text evidence, Groq-powered evidence-grounded analysis, and workspace-scoped knowledge retrieval.
 
 ---
 
@@ -27,7 +27,7 @@ The frontend connects to backend authentication, workspace management, investiga
 - **Database ORM**: SQLAlchemy 2 async sessions and Alembic migrations
 - **Database**: PostgreSQL 16 with pgvector extension support
 - **Authentication**: bcrypt password hashes and signed JWT access tokens
-- **AI analysis**: Google Gen AI SDK with Gemini structured output
+- **AI analysis**: Groq API with validated structured output
 
 ### Infrastructure
 - **Containerization**: Docker & Docker Compose
@@ -255,7 +255,7 @@ The investigation directory searches title and description across the full works
 
 ### Evidence-grounded AI analysis
 
-Configure `GROQ_API_KEY` or `GEMINI_API_KEY` in the backend environment. Keys are used only by the backend and must never be exposed to browser code. `AI_PROVIDER=auto` (the default) selects Groq when `GROQ_API_KEY` is set, otherwise Gemini. Set `AI_PROVIDER=groq` or `AI_PROVIDER=gemini` to pin a provider. `GROQ_MODEL` defaults to `openai/gpt-oss-20b`; `GEMINI_MODEL` defaults to `gemini-3.8-flash`, with `GEMINI_FALLBACK_MODELS` used for Gemini rate limits and server errors. Both providers validate analysis output against the same Pydantic schema. Analysis requests have configurable timeouts and evidence-count/input-size limits.
+Configure `GROQ_API_KEY` in the backend environment. The key is used only by the backend and must never be exposed to browser code. Groq is the sole analysis provider; `GROQ_MODEL` defaults to `openai/gpt-oss-20b`. Analysis output is validated against the shared Pydantic schema, with configurable request timeout and evidence-count/input-size limits. No alternate provider or fallback model is used.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -264,7 +264,7 @@ Configure `GROQ_API_KEY` or `GEMINI_API_KEY` in the backend environment. Keys ar
 
 Both endpoints require an authenticated workspace member with permission to contribute. The analysis is constrained to the requested investigation and its evidence. Structured results include an executive summary, evidence-cited facts, hypotheses, debugging steps, potential fixes, reproduction guidance, missing information, and an overall assessment. Evidence citations use the evidence record IDs shown in the investigation page. The API validates the response structure and referenced evidence IDs before storing a completed result. Failed provider attempts are retained in run history with a safe error code; requests rejected before a provider attempt (for example, because there is no usable evidence or an input limit is exceeded) do not create a run.
 
-Analysis history is persistent and deleting an investigation deletes its analysis runs. A partial database index allows at most one active run per investigation; user-level provider attempts are limited by `AI_REQUESTS_PER_HOUR`. Prompts contain the investigation context, selected text evidence, and (when available) relevant workspace knowledge chunks, which are sent to the configured Gemini provider; do not include secrets or sensitive personal data in evidence or knowledge documents. Provider availability, quota, network access, and model output are external dependencies. Analysis is advisory and must be reviewed by an engineer. Suggested test cases are informational and are never executed by the service.
+Analysis history is persistent and deleting an investigation deletes its analysis runs. A partial database index allows at most one active run per investigation; user-level provider attempts are limited by `AI_REQUESTS_PER_HOUR`. Prompts contain the investigation context, selected text evidence, and (when available) relevant workspace knowledge chunks, which are sent to Groq; do not include secrets or sensitive personal data in evidence or knowledge documents. Provider availability, quota, network access, and model output are external dependencies. Analysis is advisory and must be reviewed by an engineer. Suggested test cases are informational and are never executed by the service.
 
 Each run snapshots the retrieved chunk IDs and excerpts and records the retrieval state (`no_sources`, `no_matches`, `retrieved`, or `unavailable`). The model may cite only the chunk IDs supplied with that run; the API rejects unknown citations. Workspace knowledge is reference material, not proof that the investigated runtime exhibited a behavior. If retrieval fails, analysis can continue using investigation evidence alone and records that limitation.
 
@@ -306,7 +306,7 @@ Listing requires workspace membership; recording a verification requires contrib
 
 Uploads are limited by `MAX_KNOWLEDGE_FILE_BYTES` (5 MiB by default), PDF page count, extracted text size, and per-document chunk count. The same-origin Next.js proxy applies a 6 MiB request-body ceiling, including multipart overhead. Documents are normalized, chunked, embedded, and stored as text chunks plus pgvector vectors; original uploaded bytes are not retained. Deleting a document cascades to its chunks. Duplicate normalized text is rejected within each workspace.
 
-`KNOWLEDGE_CHUNK_TARGET_TOKENS`, `KNOWLEDGE_CHUNK_OVERLAP_TOKENS`, `KNOWLEDGE_EMBEDDING_BATCH_SIZE`, `KNOWLEDGE_RETRIEVAL_TOP_K`, `KNOWLEDGE_SIMILARITY_THRESHOLD`, and `EMBEDDING_MODEL` control processing and retrieval. The schema currently requires `VECTOR_DIMENSION=384`, matching `all-MiniLM-L6-v2`. PostgreSQL must have the pgvector extension; migration `0004_knowledge_retrieval` creates its vector index and workspace-scoped document tables. The embedding model loads lazily and requires model weights to be available to the backend host. The `/health/ai` endpoint reports whether a Gemini key is configured and whether the embedding model is loaded; it does not make a Gemini request or download the model.
+`KNOWLEDGE_CHUNK_TARGET_TOKENS`, `KNOWLEDGE_CHUNK_OVERLAP_TOKENS`, `KNOWLEDGE_EMBEDDING_BATCH_SIZE`, `KNOWLEDGE_RETRIEVAL_TOP_K`, `KNOWLEDGE_SIMILARITY_THRESHOLD`, and `EMBEDDING_MODEL` control processing and retrieval. The schema currently requires `VECTOR_DIMENSION=384`, matching `all-MiniLM-L6-v2`. PostgreSQL must have the pgvector extension; migration `0004_knowledge_retrieval` creates its vector index and workspace-scoped document tables. The embedding model loads lazily and requires model weights to be available to the backend host. The `/health/ai` endpoint reports whether the Groq key is configured and whether the embedding model is loaded; it does not make a Groq request or download the model.
 
 ### Backend tests
 
@@ -328,9 +328,9 @@ The Compose file is a local-development setup, not a production deployment manif
 docker compose up --build
 ```
 
-After the services start, apply the database migration with `docker compose exec backend alembic upgrade head`. The backend uses the Compose service hostname `db` for PostgreSQL, while host-based local development uses `localhost`. Compose binds its development ports to loopback; configure an intentional reverse proxy and TLS termination before exposing a deployment. Provide non-placeholder database and JWT secrets through the deployment platform's secret manager, set `ENVIRONMENT=production`, `DEBUG=false`, and explicit CORS origins, and use managed PostgreSQL with backups and restore testing for production. Do not expose `.env`, Gemini credentials, or database credentials to frontend/browser settings.
+After the services start, apply the database migration with `docker compose exec backend alembic upgrade head`. The backend uses the Compose service hostname `db` for PostgreSQL, while host-based local development uses `localhost`. Compose binds its development ports to loopback; configure an intentional reverse proxy and TLS termination before exposing a deployment. Provide non-placeholder database and JWT secrets through the deployment platform's secret manager, set `ENVIRONMENT=production`, `DEBUG=false`, and explicit CORS origins, and use managed PostgreSQL with backups and restore testing for production. Do not expose `.env`, Groq credentials, or database credentials to frontend/browser settings.
 
-The backend image runs the application as a non-root user. Run Alembic as a separately reviewed release step; the application does not modify schema at startup. `GET /health` is liveness; `GET /ready` performs `SELECT 1` against PostgreSQL and returns `503` when the database is unavailable. `GET /health/ai` reports only whether the Gemini key is configured and whether the embedding model is already loaded; it does not call Gemini or download model weights. Returned application responses include `X-Request-ID`; unhandled request exceptions are logged with their request ID.
+The backend image runs the application as a non-root user. Run Alembic as a separately reviewed release step; the application does not modify schema at startup. `GET /health` is liveness; `GET /ready` performs `SELECT 1` against PostgreSQL and returns `503` when the database is unavailable. `GET /health/ai` reports only whether the Groq key is configured and whether the embedding model is already loaded; it does not call Groq or download model weights. Returned application responses include `X-Request-ID`; unhandled request exceptions are logged with their request ID.
 
 `docker/init-db.sql` enables pgvector and `uuid-ossp` only when PostgreSQL initializes a new data directory; migrations also ensure the required vector extension. Initialization SQL is not replayed for an existing volume. The PostgreSQL data volume is persistent; do not remove it to rerun initialization. No live PostgreSQL migration or container validation is claimed unless explicitly run in that environment.
 
