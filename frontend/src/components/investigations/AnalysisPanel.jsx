@@ -455,7 +455,7 @@ export function AnalysisPanel({
             Evidence-grounded analysis
           </h2>
           <p className="mt-1 text-xs text-slate-400">
-            Gemini analyzes this investigation and its evidence. Retrieved
+            Groq analyzes this investigation and its evidence. Retrieved
             workspace documents are reference material, not proof of runtime
             behavior. Results are not verified diagnoses.
           </p>
@@ -497,7 +497,7 @@ export function AnalysisPanel({
       ) : runs.length === 0 ? (
         <p className="rounded-xl border border-dashed border-[#252b42] p-5 text-center text-xs leading-relaxed text-slate-400">
           No saved analysis yet. Add usable text evidence and configure
-          <code className="mx-1 text-indigo-300">GEMINI_API_KEY</code>
+          <code className="mx-1 text-indigo-300">GROQ_API_KEY</code>
           on the backend to analyze this investigation.
         </p>
       ) : (

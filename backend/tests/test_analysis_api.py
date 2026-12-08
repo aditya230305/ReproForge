@@ -321,7 +321,7 @@ def test_analysis_input_size_is_limited_before_calling_provider(
     _set_evidence_results(session, [evidence])
     _set_analysis_access(session, investigation, make_membership(user, workspace), provider)
     monkeypatch.setattr(
-        "app.services.ai.analysis.settings.GEMINI_MAX_INPUT_BYTES",
+        "app.services.ai.analysis.settings.AI_MAX_INPUT_BYTES",
         1,
     )
 
@@ -514,8 +514,8 @@ def test_analysis_history_is_scoped_and_ordered(api_client: TestClient) -> None:
         id=uuid4(),
         investigation_id=investigation.id,
         status="failed",
-        provider="gemini",
-        model="gemini-3.5-flash-lite",
+        provider="groq",
+        model="openai/gpt-oss-20b",
         evidence_ids=[],
         knowledge_retrieval_status="not_attempted",
         knowledge_sources=[],
@@ -529,8 +529,8 @@ def test_analysis_history_is_scoped_and_ordered(api_client: TestClient) -> None:
         id=uuid4(),
         investigation_id=investigation.id,
         status="completed",
-        provider="gemini",
-        model="gemini-3.5-flash-lite",
+        provider="groq",
+        model="openai/gpt-oss-20b",
         evidence_ids=[],
         knowledge_retrieval_status="no_sources",
         knowledge_sources=[],

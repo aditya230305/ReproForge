@@ -150,27 +150,27 @@ def test_default_access_token_lifetime_is_thirty_minutes(
     assert Settings(_env_file=None).ACCESS_TOKEN_EXPIRE_MINUTES == 30
 
 
-def test_gemini_analysis_limits_and_timeout_are_configurable(
+def test_groq_analysis_limits_and_timeout_are_configurable(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("GEMINI_TIMEOUT_SECONDS", "12")
-    monkeypatch.setenv("GEMINI_MAX_INPUT_BYTES", "64000")
-    monkeypatch.setenv("GEMINI_MAX_EVIDENCE_COUNT", "5")
+    monkeypatch.setenv("GROQ_TIMEOUT_SECONDS", "12")
+    monkeypatch.setenv("AI_MAX_INPUT_BYTES", "64000")
+    monkeypatch.setenv("AI_MAX_EVIDENCE_COUNT", "5")
     config = Settings(_env_file=None)
 
-    assert config.GEMINI_TIMEOUT_SECONDS == 12
-    assert config.GEMINI_MAX_INPUT_BYTES == 64_000
-    assert config.GEMINI_MAX_EVIDENCE_COUNT == 5
+    assert config.GROQ_TIMEOUT_SECONDS == 12
+    assert config.AI_MAX_INPUT_BYTES == 64_000
+    assert config.AI_MAX_EVIDENCE_COUNT == 5
 
 
 @pytest.mark.parametrize(
     ("field", "value"),
     [
-        ("GEMINI_TIMEOUT_SECONDS", 0),
-        ("GEMINI_MAX_INPUT_BYTES", 0),
-        ("GEMINI_MAX_EVIDENCE_COUNT", 0),
+        ("GROQ_TIMEOUT_SECONDS", 0),
+        ("AI_MAX_INPUT_BYTES", 0),
+        ("AI_MAX_EVIDENCE_COUNT", 0),
     ],
 )
-def test_gemini_analysis_limits_must_be_positive(field: str, value: int) -> None:
+def test_ai_analysis_limits_must_be_positive(field: str, value: int) -> None:
     with pytest.raises(ValidationError, match=field):
         Settings(_env_file=None, **{field: value})

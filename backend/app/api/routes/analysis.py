@@ -41,13 +41,13 @@ router = APIRouter(
         422: {"description": "Usable evidence is required"},
         429: {"description": "Analysis rate limit reached"},
         502: {"description": "The AI provider returned an invalid response"},
-        503: {"description": "Gemini is unavailable or not configured"},
-        504: {"description": "Gemini request timed out"},
+        503: {"description": "Groq is unavailable or not configured"},
+        504: {"description": "Groq request timed out"},
     },
     summary="Analyze an investigation",
     description=(
         "Creates a new, evidence-grounded analysis run. Requires a workspace "
-        "owner, admin, or member. Evidence is sent to the configured Gemini provider."
+        "owner, admin, or member. Evidence is sent to Groq for analysis."
     ),
 )
 async def analyze_investigation(

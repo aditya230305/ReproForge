@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Literal, Self
+from typing import Self
 
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -38,16 +38,11 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
-    GEMINI_API_KEY: SecretStr | None = None
-    GEMINI_MODEL: str = "gemini-3.8-flash"
-    GEMINI_FALLBACK_MODELS: str = "gemini-3.5-flash-lite"
-    GEMINI_TIMEOUT_SECONDS: int = 45
     GROQ_API_KEY: SecretStr | None = None
     GROQ_MODEL: str = "openai/gpt-oss-20b"
     GROQ_TIMEOUT_SECONDS: int = 45
-    AI_PROVIDER: Literal["auto", "gemini", "groq"] = "auto"
-    GEMINI_MAX_INPUT_BYTES: int = 131_072
-    GEMINI_MAX_EVIDENCE_COUNT: int = 10
+    AI_MAX_INPUT_BYTES: int = 131_072
+    AI_MAX_EVIDENCE_COUNT: int = 10
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     VECTOR_DIMENSION: int = 384
     MAX_KNOWLEDGE_FILE_BYTES: int = 5_242_880
@@ -142,12 +137,12 @@ class Settings(BaseSettings):
             raise ValueError("POSTGRES_PORT must be between 1 and 65535")
         if self.ACCESS_TOKEN_EXPIRE_MINUTES < 1:
             raise ValueError("ACCESS_TOKEN_EXPIRE_MINUTES must be greater than zero")
-        if self.GEMINI_TIMEOUT_SECONDS < 1:
-            raise ValueError("GEMINI_TIMEOUT_SECONDS must be greater than zero")
-        if self.GEMINI_MAX_INPUT_BYTES < 1:
-            raise ValueError("GEMINI_MAX_INPUT_BYTES must be greater than zero")
-        if self.GEMINI_MAX_EVIDENCE_COUNT < 1:
-            raise ValueError("GEMINI_MAX_EVIDENCE_COUNT must be greater than zero")
+        if self.GROQ_TIMEOUT_SECONDS < 1:
+            raise ValueError("GROQ_TIMEOUT_SECONDS must be greater than zero")
+        if self.AI_MAX_INPUT_BYTES < 1:
+            raise ValueError("AI_MAX_INPUT_BYTES must be greater than zero")
+        if self.AI_MAX_EVIDENCE_COUNT < 1:
+            raise ValueError("AI_MAX_EVIDENCE_COUNT must be greater than zero")
         if self.MAX_KNOWLEDGE_FILE_BYTES < 1:
             raise ValueError("MAX_KNOWLEDGE_FILE_BYTES must be greater than zero")
         if self.MAX_KNOWLEDGE_PDF_PAGES < 1:

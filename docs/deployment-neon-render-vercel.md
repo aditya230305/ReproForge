@@ -42,18 +42,17 @@ Set these Render environment variables. Enter real credentials only in the Rende
 | `SYNC_DATABASE_URL` | Neon direct URL using `postgresql+psycopg2://...` |
 | `JWT_SECRET_KEY` | A unique random secret of at least 32 characters |
 | `BACKEND_CORS_ORIGINS` | JSON array containing the exact Vercel origin, e.g. `["https://your-project.vercel.app"]` |
-| `GEMINI_API_KEY` | Google AI Studio key; required only for Gemini analysis |
-| `GEMINI_MODEL` | Optional; defaults to `gemini-3.8-flash` |
-| `GEMINI_FALLBACK_MODELS` | Optional comma-separated fallback models; defaults to `gemini-3.5-flash-lite` |
-| `GROQ_API_KEY` | Optional Groq key; when set, `AI_PROVIDER=auto` selects Groq |
+| `GROQ_API_KEY` | Groq API key; required for analysis |
 | `GROQ_MODEL` | Optional; defaults to `openai/gpt-oss-20b` |
-| `AI_PROVIDER` | Optional; `auto` (default), `groq`, or `gemini` |
+| `GROQ_TIMEOUT_SECONDS` | Optional; defaults to `45` |
+| `AI_MAX_INPUT_BYTES` | Optional; defaults to `131072` |
+| `AI_MAX_EVIDENCE_COUNT` | Optional; defaults to `10` |
 | `EMBEDDING_MODEL` | Optional; defaults to `all-MiniLM-L6-v2` |
 | `VECTOR_DIMENSION` | `384` |
 | `MAX_KNOWLEDGE_FILE_BYTES` | `4000000` (recommended for Vercel's request-size limit) |
 | `KNOWLEDGE_EMBEDDING_BATCH_SIZE` | `1` (recommended to reduce inference memory) |
 
-`GEMINI_API_KEY` is a `SecretStr` and is not included in health responses. Do not set `NEXT_PUBLIC_*` variables for secrets.
+`GROQ_API_KEY` is a `SecretStr` and is not included in health responses. Do not set `NEXT_PUBLIC_*` variables for secrets.
 
 ### Apply migrations before serving traffic
 
@@ -85,7 +84,7 @@ Vercel runs Next.js route handlers; there is no separate production start comman
 |---|---|
 | `BACKEND_API_URL` | `https://<your-render-service>.onrender.com/api/v1` |
 
-Do not set a database URL, JWT secret, or Gemini key in the Vercel project. The browser calls same-origin `/api/backend/...` routes. Those server-side routes forward the request to Render, read the HttpOnly session cookie, and attach the bearer token. This keeps the browser on one origin and avoids cross-origin cookie requirements. Keep `BACKEND_CORS_ORIGINS` restricted to your exact Vercel production origin (and any custom frontend domain); wildcard origins are rejected in production. Preview deployments also use the proxy and do not require permissive backend CORS.
+Do not set a database URL, JWT secret, or Groq key in the Vercel project. The browser calls same-origin `/api/backend/...` routes. Those server-side routes forward the request to Render, read the HttpOnly session cookie, and attach the bearer token. This keeps the browser on one origin and avoids cross-origin cookie requirements. Keep `BACKEND_CORS_ORIGINS` restricted to your exact Vercel production origin (and any custom frontend domain); wildcard origins are rejected in production. Preview deployments also use the proxy and do not require permissive backend CORS.
 
 The auth cookie is host-only, `HttpOnly`, `Secure` in production, and `SameSite=Lax`. Vercel serves the UI and cookie on the same origin; the browser does not send the cookie directly to Render.
 
