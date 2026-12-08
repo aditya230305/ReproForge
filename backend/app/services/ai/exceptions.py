@@ -41,7 +41,7 @@ class AnalysisProviderError(AnalysisError):
 class AnalysisProviderUnavailable(AnalysisProviderError):
     status_code = 503
     code = "provider_unavailable"
-    public_message = "Gemini is unavailable. Check its configuration and try again."
+    public_message = "Gemini is temporarily unavailable. Try again shortly."
 
 
 class AnalysisProviderRateLimited(AnalysisProviderError):

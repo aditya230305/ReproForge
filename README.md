@@ -255,7 +255,7 @@ The investigation directory searches title and description across the full works
 
 ### Evidence-grounded AI analysis
 
-Configure `GEMINI_API_KEY` in the root `.env` for local backend development (or in the deployment environment). The key is used only by the backend and must never be exposed to browser code. `GEMINI_MODEL` selects the model; the example configuration uses `gemini-3.5-flash-lite`. Analysis requests have a configurable timeout and evidence-count/input-size limits (`GEMINI_TIMEOUT_SECONDS`, `GEMINI_MAX_EVIDENCE_COUNT`, and `GEMINI_MAX_INPUT_BYTES`).
+Configure `GEMINI_API_KEY` in the root `.env` for local backend development (or in the deployment environment). The key is used only by the backend and must never be exposed to browser code. `GEMINI_MODEL` selects the primary model (`gemini-3.8-flash` by default); `GEMINI_FALLBACK_MODELS` is a comma-separated list tried when Gemini returns a rate limit or server error (`gemini-3.5-flash-lite` by default). Analysis requests have a configurable timeout and evidence-count/input-size limits (`GEMINI_TIMEOUT_SECONDS`, `GEMINI_MAX_EVIDENCE_COUNT`, and `GEMINI_MAX_INPUT_BYTES`).
 
 | Method | Endpoint | Purpose |
 |---|---|---|

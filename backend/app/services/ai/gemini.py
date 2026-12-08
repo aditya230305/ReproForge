@@ -49,6 +49,16 @@ class GeminiProvider:
         self._settings = configuration
         self._client_factory = client_factory
         self.model = configuration.GEMINI_MODEL
+        self.models = tuple(
+            dict.fromkeys(
+                model.strip()
+                for model in (
+                    self.model,
+                    *configuration.GEMINI_FALLBACK_MODELS.split(","),
+                )
+                if model.strip()
+            )
+        )
 
     async def analyze(self, context: AnalysisContext) -> AnalysisResult:
         secret = self._settings.GEMINI_API_KEY
@@ -67,35 +77,65 @@ class GeminiProvider:
             client = self._client_factory(
                 api_key=api_key,
                 http_options=types.HttpOptions(
-                    timeout=self._settings.GEMINI_TIMEOUT_SECONDS * 1000
+                    timeout=self._settings.GEMINI_TIMEOUT_SECONDS * 1000,
+                    retry_options=types.HttpRetryOptions(
+                        attempts=2,
+                        initial_delay=0.5,
+                        max_delay=1.5,
+                        http_status_codes=[408, 500, 502, 503, 504],
+                    ),
                 ),
             )
             async_client = client.aio
-            response = await asyncio.wait_for(
-                async_client.models.generate_content(
-                    model=self.model,
-                    contents=context.model_dump_json(),
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        response_mime_type="application/json",
-                        response_json_schema=AnalysisResult.model_json_schema(),
-                        temperature=0.2,
-                        max_output_tokens=8192,
-                    ),
-                ),
-                timeout=self._settings.GEMINI_TIMEOUT_SECONDS,
-            )
+            response = None
+            for index, model in enumerate(self.models):
+                try:
+                    response = await asyncio.wait_for(
+                        async_client.models.generate_content(
+                            model=model,
+                            contents=context.model_dump_json(),
+                            config=types.GenerateContentConfig(
+                                system_instruction=SYSTEM_PROMPT,
+                                response_mime_type="application/json",
+                                response_json_schema=AnalysisResult.model_json_schema(),
+                                temperature=0.2,
+                                max_output_tokens=8192,
+                            ),
+                        ),
+                        timeout=self._settings.GEMINI_TIMEOUT_SECONDS,
+                    )
+                    if model != self.model:
+                        logger.info(
+                            "Gemini fallback model succeeded: primary=%s fallback=%s",
+                            self.model,
+                            model,
+                        )
+                    break
+                except Exception as exc:
+                    status_code = _status_code(exc)
+                    logger.warning(
+                        "Gemini request failed: model=%s type=%s status_code=%s",
+                        model,
+                        type(exc).__name__,
+                        status_code,
+                    )
+                    is_retryable_provider_error = status_code == 429 or (
+                        status_code is not None and status_code >= 500
+                    )
+                    can_fallback = (
+                        index < len(self.models) - 1 and is_retryable_provider_error
+                    )
+                    if can_fallback:
+                        logger.warning(
+                            "Trying Gemini fallback model after provider rejection: model=%s",
+                            self.models[index + 1],
+                        )
+                        continue
+                    raise
         except TimeoutError:
             provider_error = AnalysisProviderTimeout()
         except Exception as exc:
             status_code = _status_code(exc)
-            logger.warning(
-                "Gemini request failed",
-                extra={
-                    "provider_error_type": type(exc).__name__,
-                    "provider_status_code": status_code,
-                },
-            )
             if status_code == 429:
                 provider_error = AnalysisProviderRateLimited()
             elif "timeout" in type(exc).__name__.lower():
@@ -117,6 +157,9 @@ class GeminiProvider:
         if provider_error is not None:
             raise provider_error from None
         if cleanup_error is not None:
+            raise AnalysisProviderUnavailable() from None
+
+        if response is None:
             raise AnalysisProviderUnavailable() from None
 
         response_text = getattr(response, "text", None)
