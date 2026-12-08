@@ -1,4 +1,5 @@
 from sqlalchemy import CheckConstraint, ForeignKeyConstraint, UniqueConstraint, inspect
+from sqlalchemy.dialects import postgresql
 
 from app.db.base import Base
 from app.db.models import (
@@ -126,6 +127,10 @@ def test_analysis_runs_preserve_history_and_prevent_concurrent_runs() -> None:
     assert active_index.unique is True
     assert "status = 'running'" in str(active_index.dialect_options["postgresql"]["where"])
     assert AnalysisRun.__table__.c.result.nullable is True
+    postgres_result_type = AnalysisRun.__table__.c.result.type.dialect_impl(
+        postgresql.dialect()
+    )
+    assert postgres_result_type.none_as_null is True
     assert AnalysisRun.__table__.c.evidence_ids.nullable is False
 
 
