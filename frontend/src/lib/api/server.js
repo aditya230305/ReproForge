@@ -41,7 +41,10 @@ export function upstreamJson(payload, status) {
 
 export function backendUnavailable() {
   return upstreamJson(
-    { detail: "The backend service is currently unavailable." },
+    {
+      detail:
+        "Could not reach the API service. Check that Vercel BACKEND_API_URL points to the Render service, then retry.",
+    },
     502
   );
 }

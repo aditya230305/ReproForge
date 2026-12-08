@@ -226,7 +226,7 @@ export default function KnowledgeBasePage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-5xl space-y-6">
+      <div className="rf-content-page mx-auto max-w-5xl space-y-6">
         <div className="border-b border-[#1a1e2d] pb-4">
           <div className="mb-1 flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-indigo-400" />

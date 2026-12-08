@@ -8,14 +8,8 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { api } from "@/lib/api/client";
 import { AlertCircle, Plus, RefreshCw } from "lucide-react";
 
-function Metric({ label, value, note, color = "text-white" }) {
-  return (
-    <div className="rounded-2xl border border-[#1e2235] bg-[#0c0d15] p-4">
-      <span className="text-xs text-slate-400">{label}</span>
-      <div className={`mt-1 font-mono text-2xl font-bold ${color}`}>{value}</div>
-      <span className="text-[10px] text-slate-500">{note}</span>
-    </div>
-  );
+function Metric({ label, value, note }) {
+  return <article className="rf-dashboard-stat space-y-2"><div className="rf-stat-label">{label}</div><div className="rf-stat-value">{value}</div><div className="rf-stat-note">{note}</div></article>;
 }
 
 export default function DashboardPage() {
@@ -99,29 +93,25 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#1a1e2d] pb-4 sm:flex-row sm:items-center">
+      <div className="rf-dashboard mx-auto max-w-[1210px] space-y-6 sm:space-y-7">
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Investigation Overview
-            </h1>
-            <p className="mt-1 text-xs text-slate-400">
-              {activeWorkspace?.name || "Workspace"} · metrics include every
-              investigation in this workspace.
-            </p>
+            <div className="rf-dashboard-eyebrow">Workspace overview</div>
+            <h1 className="rf-dashboard-title mt-2">Investigation overview</h1>
+            <p className="rf-dashboard-copy mt-2">A clear view of the issues your team is working through.</p>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setRefreshKey((current) => current + 1)}
               disabled={loading}
-              className="rounded-xl border border-[#202538] bg-[#121522] p-2 text-slate-400 transition-colors hover:text-white disabled:opacity-50"
+              className="rf-theme-button grid h-9 w-9 place-items-center rounded-md border disabled:opacity-50"
               aria-label="Refresh investigations"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             </button>
             <Link
               href="/investigations/new"
-              className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
+              className="rf-primary-button flex items-center gap-2 rounded-md px-3.5 py-2.5 text-xs font-semibold transition-colors"
             >
               <Plus className="h-3.5 w-3.5" />
               New Investigation
@@ -132,7 +122,7 @@ export default function DashboardPage() {
         {(error || workspaceError) && (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-950/20 p-3 text-xs text-rose-200"
+            className="rf-dashboard-error flex items-center gap-2 rounded-lg p-3 text-xs"
           >
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error || workspaceError}</span>
@@ -155,43 +145,40 @@ export default function DashboardPage() {
 
         {activeWorkspace && (
           <>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <Metric
-                label="Total investigations"
+                label="All investigations"
                 value={loading ? "…" : summary?.total_investigations ?? "—"}
-                note="Workspace-wide total"
+                note="Across this workspace"
               />
               <Metric
                 label="Active"
                 value={loading ? "…" : summary?.active_investigations ?? "—"}
                 note="Open, investigating, or hypothesized"
-                color="text-indigo-300"
               />
               <Metric
                 label="Critical severity"
                 value={loading ? "…" : summary?.critical_investigations ?? "—"}
                 note="Across all workspace records"
-                color="text-rose-300"
               />
               <Metric
                 label="Resolved"
                 value={loading ? "…" : summary?.resolved_investigations ?? "—"}
                 note="Across all workspace records"
-                color="text-emerald-300"
               />
             </div>
 
             {summary?.total_investigations === 0 && !loading && !error ? (
-              <div className="rounded-2xl border border-[#1e2235] bg-[#0c0d15] px-6 py-12 text-center">
-                <h2 className="text-base font-semibold text-white">
+              <div className="rf-dashboard-panel px-6 py-14 text-center">
+                <h2 className="text-base font-semibold">
                   No investigations yet
                 </h2>
-                <p className="mt-2 text-xs text-slate-400">
+                <p className="rf-dashboard-copy mt-2">
                   Create an investigation to start recording its status and evidence.
                 </p>
                 <Link
                   href="/investigations/new"
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-medium text-white hover:bg-indigo-500"
+                  className="rf-primary-button mt-5 inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs font-semibold"
                 >
                   <Plus className="h-4 w-4" />
                   Create investigation
@@ -200,7 +187,7 @@ export default function DashboardPage() {
             ) : (
               <section className="space-y-3">
                 <div>
-                  <h2 className="text-base font-semibold text-white">
+                  <h2 className="text-base font-semibold">
                     Recent Investigations
                   </h2>
                   <p className="text-xs text-slate-400">
@@ -208,9 +195,7 @@ export default function DashboardPage() {
                   </p>
                 </div>
                 {loading ? (
-                  <div className="rounded-2xl border border-[#1e2235] bg-[#0c0d15] p-8 text-center text-xs text-slate-400">
-                    Loading investigations…
-                  </div>
+                  <div className="rf-dashboard-panel p-8 text-center text-xs text-[var(--muted)]" aria-live="polite">Loading investigations…</div>
                 ) : (
                   <RecentInvestigationsTable
                     investigations={investigations}
@@ -224,7 +209,7 @@ export default function DashboardPage() {
                   <div className="text-right">
                     <Link
                       href="/investigations"
-                      className="text-xs font-medium text-indigo-400 hover:text-indigo-300"
+                      className="text-xs font-medium text-[var(--accent)] hover:underline"
                     >
                       View all investigations →
                     </Link>

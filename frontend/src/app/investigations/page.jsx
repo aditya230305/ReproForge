@@ -111,7 +111,7 @@ export default function InvestigationsListPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-7xl space-y-6">
+      <div className="rf-content-page mx-auto max-w-7xl space-y-6">
         <div className="flex flex-col justify-between gap-4 border-b border-[#1a1e2d] pb-4 sm:flex-row sm:items-center">
           <div>
             <div className="mb-1 flex items-center gap-2">
