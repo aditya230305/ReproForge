@@ -4,7 +4,7 @@ on:
   schedule:
     # Render Free sleeps after 15 minutes without inbound traffic.
     # Offset the run away from the top of the hour, when GitHub Actions is busiest.
-    - cron: "3/10 * * * *"
+    - cron: "5,15,25,35,45,55 * * * *"
   workflow_dispatch:
 
 permissions:
