@@ -40,7 +40,7 @@ router = APIRouter(
         413: {"description": "Analysis input exceeds configured limits"},
         422: {"description": "Usable evidence is required"},
         429: {"description": "Analysis rate limit reached"},
-        502: {"description": "Gemini returned an invalid response"},
+        502: {"description": "The AI provider returned an invalid response"},
         503: {"description": "Gemini is unavailable or not configured"},
         504: {"description": "Gemini request timed out"},
     },

@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     GEMINI_MODEL: str = "gemini-3.8-flash"
     GEMINI_FALLBACK_MODELS: str = "gemini-3.5-flash-lite"
     GEMINI_TIMEOUT_SECONDS: int = 45
+    GROQ_API_KEY: SecretStr | None = None
+    GROQ_MODEL: str = "openai/gpt-oss-20b"
+    GROQ_TIMEOUT_SECONDS: int = 45
+    AI_PROVIDER: Literal["auto", "gemini", "groq"] = "auto"
     GEMINI_MAX_INPUT_BYTES: int = 131_072
     GEMINI_MAX_EVIDENCE_COUNT: int = 10
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"

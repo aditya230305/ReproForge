@@ -255,7 +255,7 @@ The investigation directory searches title and description across the full works
 
 ### Evidence-grounded AI analysis
 
-Configure `GEMINI_API_KEY` in the root `.env` for local backend development (or in the deployment environment). The key is used only by the backend and must never be exposed to browser code. `GEMINI_MODEL` selects the primary model (`gemini-3.8-flash` by default); `GEMINI_FALLBACK_MODELS` is a comma-separated list tried when Gemini returns a rate limit or server error (`gemini-3.5-flash-lite` by default). Analysis requests have a configurable timeout and evidence-count/input-size limits (`GEMINI_TIMEOUT_SECONDS`, `GEMINI_MAX_EVIDENCE_COUNT`, and `GEMINI_MAX_INPUT_BYTES`).
+Configure `GROQ_API_KEY` or `GEMINI_API_KEY` in the backend environment. Keys are used only by the backend and must never be exposed to browser code. `AI_PROVIDER=auto` (the default) selects Groq when `GROQ_API_KEY` is set, otherwise Gemini. Set `AI_PROVIDER=groq` or `AI_PROVIDER=gemini` to pin a provider. `GROQ_MODEL` defaults to `openai/gpt-oss-20b`; `GEMINI_MODEL` defaults to `gemini-3.8-flash`, with `GEMINI_FALLBACK_MODELS` used for Gemini rate limits and server errors. Both providers validate analysis output against the same Pydantic schema. Analysis requests have configurable timeouts and evidence-count/input-size limits.
 
 | Method | Endpoint | Purpose |
 |---|---|---|

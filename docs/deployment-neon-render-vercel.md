@@ -45,6 +45,9 @@ Set these Render environment variables. Enter real credentials only in the Rende
 | `GEMINI_API_KEY` | Google AI Studio key; required only for Gemini analysis |
 | `GEMINI_MODEL` | Optional; defaults to `gemini-3.8-flash` |
 | `GEMINI_FALLBACK_MODELS` | Optional comma-separated fallback models; defaults to `gemini-3.5-flash-lite` |
+| `GROQ_API_KEY` | Optional Groq key; when set, `AI_PROVIDER=auto` selects Groq |
+| `GROQ_MODEL` | Optional; defaults to `openai/gpt-oss-20b` |
+| `AI_PROVIDER` | Optional; `auto` (default), `groq`, or `gemini` |
 | `EMBEDDING_MODEL` | Optional; defaults to `all-MiniLM-L6-v2` |
 | `VECTOR_DIMENSION` | `384` |
 | `MAX_KNOWLEDGE_FILE_BYTES` | `4000000` (recommended for Vercel's request-size limit) |

@@ -41,27 +41,27 @@ class AnalysisProviderError(AnalysisError):
 class AnalysisProviderUnavailable(AnalysisProviderError):
     status_code = 503
     code = "provider_unavailable"
-    public_message = "Gemini is temporarily unavailable. Try again shortly."
+    public_message = "The AI provider is temporarily unavailable. Try again shortly."
 
 
 class AnalysisProviderRateLimited(AnalysisProviderError):
     status_code = 429
     code = "provider_rate_limited"
-    public_message = "Gemini is rate-limiting requests. Wait briefly and try again."
+    public_message = "The AI provider is rate-limiting requests. Wait briefly and try again."
 
 
 class AnalysisProviderTimeout(AnalysisProviderError):
     status_code = 504
     code = "provider_timeout"
-    public_message = "Gemini analysis timed out. Try again later."
+    public_message = "AI analysis timed out. Try again later."
 
 
 class AnalysisProviderInvalidResponse(AnalysisProviderError):
     status_code = 502
     code = "invalid_provider_response"
     public_message = (
-        "Gemini returned an invalid analysis response. Try again or check the "
-        "configured model."
+        "The AI provider returned an invalid analysis response. Try again or check "
+        "the configured model."
     )
 
 
