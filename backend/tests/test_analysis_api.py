@@ -521,7 +521,7 @@ def test_analysis_history_is_scoped_and_ordered(api_client: TestClient) -> None:
         knowledge_sources=[],
         result=None,
         error_code="provider_timeout",
-        error_message="Gemini analysis timed out. Try again later.",
+        error_message="AI analysis timed out. Try again later.",
         created_at=now,
         updated_at=now,
     )

@@ -104,7 +104,7 @@ def test_gemini_cleanup_failure_is_reported_without_exposing_provider_details() 
         asyncio.run(provider.analyze(_context(evidence_id, "startup failed")))
 
     assert error.value.public_message == (
-        "Gemini is temporarily unavailable. Try again shortly."
+        "The AI provider is temporarily unavailable. Try again shortly."
     )
     client.aio.aclose.assert_awaited_once()
     client.close.assert_called_once()
@@ -123,7 +123,7 @@ def test_gemini_rate_limit_is_mapped_to_safe_rate_limit_error() -> None:
         asyncio.run(provider.analyze(_context(str(uuid4()), "startup failed")))
 
     assert error.value.public_message == (
-        "Gemini is rate-limiting requests. Wait briefly and try again."
+        "The AI provider is rate-limiting requests. Wait briefly and try again."
     )
     assert error.value.__cause__ is None
 
